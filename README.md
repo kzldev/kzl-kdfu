@@ -229,7 +229,10 @@ Giữ nút **Nguồn + Home** khoảng **10 giây** cho tới khi máy khởi đ
 
 ### 6.7. Ghi lại kết quả test
 
-**Bản GitHub Pages dfu.kz.ci ngày 02/12/2026: chưa test máy thật.** HTTP và HTTPS đã kiểm chứng 16/16 file mỗi giao thức, runtime tải trực tiếp không redirect. Xem docs/GITHUB-PAGES-DEPLOY.md; ghi kết quả thực tế bên dưới.
+**Test máy thật — 02/12/2026:** iPhone 4s, iOS 9.3.6, trang dfu.kz.ci. Người dùng xác nhận đã vào được kDFU. Đây là kết quả do người dùng báo; lần kiểm tra độc lập của trợ lý, 3uTools vẫn hiện “Please connect your Apple device” và truy vấn IOUSB trên Mac chưa liệt kê thiết bị Apple/DFU. Chưa có xác nhận USB độc lập trong phiên kiểm tra này.
+
+
+**Bản GitHub Pages dfu.kz.ci ngày 02/12/2026:** HTTP và HTTPS đã kiểm chứng 16/16 file mỗi giao thức, runtime tải trực tiếp không redirect. Người dùng đã báo test thành công trên iPhone 4s iOS 9.3.6; xem ghi nhận bên dưới và docs/GITHUB-PAGES-DEPLOY.md.
 
 Sau khi test xong, ghi lại: **máy nào + iOS nào + kết quả**, rồi bổ sung vào mục này.
 
