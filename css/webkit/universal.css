@@ -226,3 +226,43 @@ ol.steps li {
 	border-bottom: none;
 	font-size: 14px;
 }
+
+/* ---- Section gioi thieu (mirror carbon.sep.lol) ---- */
+.about-card {
+	text-align: center;
+}
+.cert-install {
+	display: inline-block;
+	margin-bottom: 14px;
+	padding: 7px 14px;
+	border: 1px solid #5856d6;
+	border-radius: 15px;
+	color: #5856d6;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	-webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.cert-install:active {
+	background-color: #f0f0ff;
+}
+.about-block {
+	margin-bottom: 12px;
+}
+.about-title {
+	font-size: 17px;
+	font-weight: 600;
+	color: #000;
+	margin-bottom: 4px;
+}
+.about-line {
+	font-size: 13px;
+	color: #8e8e93;
+	margin-bottom: 2px;
+}
+.about-build {
+	font-family: Menlo, Monaco, Consolas, monospace;
+	font-size: 11px;
+	color: #aeaeb2;
+	margin-top: 6px;
+}

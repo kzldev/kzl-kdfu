@@ -1,5 +1,8 @@
 # Option B — dfu.kz.ci — trạng thái bàn giao 02/12/2026
 
+> ⚠️ **Tài liệu lịch sử.** Vướng mắc HTTP/redirect nêu dưới đã được xử lý bằng cách chuyển sang
+> GitHub Pages + **Enforce HTTPS = false**. Trạng thái hiện tại xem `docs/GITHUB-PAGES-DEPLOY.md`.
+
 **Chưa hoàn tất kiểm chứng chức năng kDFU.** Website, DNS, HTTPS và payload đã triển khai; runtime HTTP bị redirect HTTPS, không tương thích bộ tải socket trong payload iOS 8–9.
 
 ## Địa chỉ và DNS

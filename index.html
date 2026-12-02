@@ -21,6 +21,17 @@
         <div class="author" data-i18n="author">Giao diện &amp; đóng gói: KZL</div>
     </div>
 
+    <div class="card about-card">
+        <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
+        <div class="about-block">
+            <div class="about-title" data-i18n="aboutTitle">KZL kDFU</div>
+            <div class="about-line" data-i18n="aboutAuthors">Carbon (@mineekdev &amp; @staturnzdev) · Lyncis (@staturnzdev)</div>
+            <div class="about-line" data-i18n="aboutSupport">iOS 7.1 - 9.3.6, 32-bit</div>
+            <div class="about-build" data-i18n="aboutBuild">build 2026-12-02 · dfu.kz.ci</div>
+        </div>
+        <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
+    </div>
+
     <div class="card action-card">
         <div class="status-box" id="statusBox">
             <span class="status-dot" id="statusDot"></span>
@@ -75,6 +86,12 @@
                 btnFail: "Không tải được script",
                 btnIncompat: "Thiết bị không tương thích",
                 hint: "Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.",
+                installCerts: "Cài chứng chỉ gốc (Install certs)",
+                installCertsHint: "iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.",
+                aboutTitle: "KZL kDFU",
+                aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
+                aboutSupport: "iOS 7.1 - 9.3.6, 32-bit",
+                aboutBuild: "build 2026-12-02 · dfu.kz.ci",
                 creditsTitle: "Ghi công & nguồn gốc",
                 c1name: "CVE-2018-4125", c1desc: "lỗ hổng WebKit RCE, phát hiện bởi WanderingGlitch",
                 c2name: "PoC gốc", c2desc: "kudima (github.com/kudima), BSD License, Copyright 2020 — giữ nguyên đầy đủ điều khoản trong exploit.js",
@@ -105,6 +122,12 @@
                 btnFail: "Failed to load script",
                 btnIncompat: "Device not compatible",
                 hint: "The device will reboot itself. Plug in a USB cable to your computer before tapping the button.",
+                installCerts: "Install root certificates",
+                installCertsHint: "iOS 9.3.6 ships with an outdated root store. If the page will not load or Safari warns about a security issue, install this profile and reopen the page.",
+                aboutTitle: "KZL kDFU",
+                aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
+                aboutSupport: "iOS 7.1 - 9.3.6, 32-bit",
+                aboutBuild: "build 2026-12-02 · dfu.kz.ci",
                 creditsTitle: "Credits & origins",
                 c1name: "CVE-2018-4125", c1desc: "WebKit RCE vulnerability, discovered by WanderingGlitch",
                 c2name: "Original PoC", c2desc: "kudima (github.com/kudima), BSD License, Copyright 2020 — full terms retained in exploit.js",
@@ -140,8 +163,8 @@
                 if (!el.getAttribute) continue;
                 key = el.getAttribute("data-i18n");
                 if (!key) continue;
-                // khong ghi de chu nut khi da bam (dang boot hoac loi)
-                if (el.id === "runBtn" && window.kzlBusy) continue;
+                // khong ghi de chu nut khi dang boot/loi hoac khi may khong tuong thich
+                if (el.id === "runBtn" && (window.kzlBusy || window.kzlIncompat)) continue;
                 el.innerHTML = t(key);
             }
             var lb = document.getElementById("langBtn");
@@ -160,6 +183,13 @@
         function toggleLang() {
             currentLang = (currentLang === "vi") ? "en" : "vi";
             applyLang();
+            if (window.kzlIncompat) {
+                var bi = document.getElementById("runBtn");
+                if (bi) {
+                    bi.innerHTML = t("btnIncompat");
+                    bi.style.backgroundColor = "#999";
+                }
+            }
             if (window.kzlStatus === "ok") setStatus("statusOk", "ok");
             else if (window.kzlStatus === "no") setStatus("statusNo", "no");
         }
@@ -217,6 +247,7 @@
             window.iosLabel = osv ? osv[1].replace(/_/g, ".") : "?";
 
             if (!is32BitIOS()) {
+                window.kzlIncompat = true;
                 btn.disabled = true;
                 btn.innerHTML = t("btnIncompat");
                 btn.style.backgroundColor = "#999";

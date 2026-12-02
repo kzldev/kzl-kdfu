@@ -254,7 +254,50 @@ Nếu bản đó thực sự chứa code của kudima thì license BSD vẫn đ�
 
 ---
 
-## 7. Kiểm chứng đã thực hiện / chưa thực hiện
+## 7. Section giới thiệu + cài chứng chỉ (mirror carbon.sep.lol)
+
+> Yêu cầu: *"thêm 1 phần trước cả khi check thiết bị giống với bên carbon sep lol"*.
+
+### 7.1. Trang tham khảo đã đọc thật
+
+- Tải HTML gốc của `https://carbon.sep.lol/` → `research/carbon-sep-lol.html` để đối chiếu tỉ lệ.
+- Cấu trúc trước nút Run của Carbon:
+  1. link `<a href="beeg.mobileconfig">Install certs</a>` — link cài profile chứng chỉ;
+  2. khối *about*: tên dự án, tác giả upstream, dải iOS hỗ trợ, build id (hash `8a7b36d`).
+- Cả hai nằm trong một card đặt **trước** card hành động; link cài certs ở trên, khối about ở dưới.
+
+### 7.2. Cấu trúc đã thêm
+
+Card `about-card` đặt **giữa `header-card` và `action-card`** (tức là trước bước kiểm tra thiết bị),
+gồm: link "Cài chứng chỉ gốc (Install certs)" → `KZLVN_Root_CA.mobileconfig`, khối about
+(tên · tác giả upstream Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev) · dải iOS
+7.1–9.3.6 32-bit · build id + host), và một dòng giải thích khi nào cần cài profile.
+Khóa i18n mới `installCerts`, `installCertsHint`, `aboutTitle`, `aboutAuthors`,
+`aboutSupport`, `aboutBuild` — có đủ VI/EN.
+
+### 7.3. Phân tích profile `KZLVN_Root_CA.mobileconfig`
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Kích thước / SHA-256 | 78.344 byte / `067cd81a8d01df8d6c62bec613c48e4851281909023cf9f39c5a9c9537579059` |
+| Định dạng | CMS SignedData (DER) bọc plist — đúng chuẩn `.mobileconfig` |
+| Số payload | 38, tất cả `com.apple.security.pkcs1` |
+| Nội dung | Root CA công khai: DigiCert (Global Root G2/G3, High Assurance EV), GeoTrust (Primary CA, G2, G3), Apple WWDR CA G5/G6, Apple WWDR MP CA 1 G1, ISRG… |
+| Khóa riêng | **KHÔNG có** — không tồn tại byte `PRIVATE KEY` trong toàn bộ file |
+
+⇒ Chỉ là tập Root CA công khai ⇒ host công khai an toàn, không phải backdoor. Cần cho iOS 9.3.6 vì
+kho Root CA của máy đã cũ (Safari có thể từ chối chứng chỉ của host).
+
+### 7.4. Bug thật phát hiện khi làm section này
+
+Đổi ngôn ngữ ở trạng thái thiết bị không tương thích làm `applyLang()` ghi đè nhãn nút bằng
+`btnStart`. Đã sửa bằng cờ `window.kzlIncompat`: `applyLang()` bỏ qua nút khi
+`window.kzlBusy || window.kzlIncompat`; `toggleLang()` ghi lại nhãn `btnIncompat` sau khi đổi
+ngôn ngữ. Áp dụng cho cả Option B và bản gốc. Không đụng logic exploit.
+
+---
+
+## 8. Kiểm chứng đã thực hiện / chưa thực hiện
 
 **Đã kiểm chứng (tĩnh):**
 - 4 file gốc tải về, kích thước khớp 100% với đặc tả.
@@ -267,6 +310,10 @@ Nếu bản đó thực sự chứa code của kudima thì license BSD vẫn đ�
 - Tool patch host: **patch → restore byte-perfect** (SHA-256 khớp bản gốc).
 - Giao diện + logic nhận diện: test trên Chromium với UA giả lập iOS 7.1 / 8.x / 9.x / máy
   không hỗ trợ.
+
+- Section giới thiệu + link cài chứng chỉ: đặt **trước** ấn thiệu, đủ i18n VI/EN — kiểm tra thực tế
+  bằng `ui_test.py` (có card, href đúng, profile trả 200, thứ tự đặt trước `action-card`).
+- Profile `KZLVN_Root_CA.mobileconfig`: 78.344 byte, 38 payload CA công khai, **không có khóa riêng**.
 
 **Chưa kiểm chứng:**
 - ❌ **Chưa test trên máy iOS thật** (không có máy trong môi trường thực thi).

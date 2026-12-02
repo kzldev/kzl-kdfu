@@ -41,6 +41,7 @@ REQUIRED = [
     ("kdfu/tar", 1000000, False),
     ("kdfu/kloader", 50000, False),
     ("kdfu/FirmwareBundles.tar", 1500000, False),
+    ("KZLVN_Root_CA.mobileconfig", 70000, False),
 ]
 
 DECODED = {

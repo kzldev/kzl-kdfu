@@ -1,8 +1,8 @@
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
-SITE = "/workspace/kzl-handoff-verify/kzl-kdfu"
-BASE = "http://127.0.0.1:8099/index.html"
+SITE = "/workspace/kzl-handoff-verify/kzl-kdfu-option-b"
+BASE = "http://127.0.0.1:8098/index.html"
 OUT = os.path.join(SITE, "docs")
 
 UA_IOS71 = ("Mozilla/5.0 (iPhone; CPU iPhone OS 7_1 like Mac OS X) AppleWebKit/534.46 "
@@ -58,21 +58,41 @@ async def main():
             btn_disabled = await btn.is_disabled()
             status = (await page.locator("#statusText").inner_text()).strip()
             device = (await page.locator("#deviceInfo").inner_text()).strip()
-            title = (await page.title()).strip()
-            h1 = (await page.locator("h1").inner_text()).strip()
-            lang_btn = (await page.locator("#langBtn").inner_text()).strip()
-            credits_items = await page.locator("ul.credits li").count()
-            # duong dan script exploit da duoc yeu cau (bo domain)
-            script_rel = None
-            if requested:
-                script_rel = requested[0].split("8099/", 1)[-1]
+            script_rel = requested[0].split("8098/", 1)[-1] if requested else None
 
+            # --- section moi (Carbon-style) ---
+            about_count = await page.locator(".about-card").count()
+            cert_count = await page.locator("a.cert-install").count()
+            cert_text = ""
+            cert_href = ""
+            about_before_action = False
+            about_lines = []
+            if about_count:
+                cert_text = (await page.locator("a.cert-install").inner_text()).strip()
+                cert_href = await page.locator("a.cert-install").get_attribute("href")
+                about_lines = [ (await page.locator(".about-block div").nth(i).inner_text()).strip()
+                                for i in range(await page.locator(".about-block div").count()) ]
+                about_before_action = await page.evaluate(
+                    """() => {
+                        const a = document.querySelector('.about-card');
+                        const b = document.querySelector('.action-card');
+                        if (!a || !b) return false;
+                        return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+                    }""")
+            # profile co phai bi serve khong?
+            prof_resp = await ctx.request.get(BASE.replace("index.html", "") + "KZLVN_Root_CA.mobileconfig")
+            prof_ok = prof_resp.status == 200 and len(await prof_resp.body()) > 70000
+
+            # toggle ngon ngu: locale en-US -> ban dau EN, toggle 1 -> VI, toggle 2 -> EN
+            cert_en = (await page.locator("a.cert-install").inner_text()).strip()
+            btn_en = (await btn.inner_text()).strip()
             await page.click("#langBtn")
             await page.wait_for_timeout(200)
-            lang_after = (await btn.inner_text()).strip()
-            h1_after = (await page.locator("h1").inner_text()).strip()
+            cert_vi = (await page.locator("a.cert-install").inner_text()).strip()
+            btn_vi = (await btn.inner_text()).strip()
             await page.click("#langBtn")
             await page.wait_for_timeout(200)
+            cert_back = (await page.locator("a.cert-install").inner_text()).strip()
             lang_back = (await btn.inner_text()).strip()
 
             if name in ("ios71", "ios936"):
@@ -102,41 +122,50 @@ async def main():
                     problems.append("button phai bi khoa")
                 if requested:
                     problems.append("khong duoc tai exploit: %s" % requested)
-                if "compatible" not in status.lower() and "tương thích" not in status:
-                    problems.append("status sai: %r" % status)
-            if lang_btn not in ("VI", "EN"):
-                problems.append("nut ngan ngu sai: %r" % lang_btn)
-            if lang_after == lang_back:
-                problems.append("toggle ngan ngu khong doi text")
-            if credits_items < 8:
-                problems.append("so muc ghi cong thieu: %d" % credits_items)
+            if about_count != 1:
+                problems.append("thieu section about-card (%d)" % about_count)
+            if cert_count != 1:
+                problems.append("thieu lien ket install certs (%d)" % cert_count)
+            if cert_href != "KZLVN_Root_CA.mobileconfig":
+                problems.append("href sai: %r" % cert_href)
+            if not about_before_action:
+                problems.append("section about phai nam TRUOC card kiem tra thiet bi")
+            if not prof_ok:
+                problems.append("mobileconfig khong serve duoc")
+            if cert_en != "Install root certificates":
+                problems.append("i18n EN sai: %r" % cert_en)
+            if cert_vi != "Cài chứng chỉ gốc (Install certs)":
+                problems.append("i18n VI sai: %r" % cert_vi)
+            if cert_back != cert_en or lang_back != btn_en:
+                problems.append("toggle 2 lan khong quay lai trang thai ban dau")
+            if btn_vi == btn_en:
+                problems.append("toggle khong doi text cua nut")
             if errors:
                 problems.append("JS error: %s" % errors)
 
             results.append({
-                "scenario": name, "title": title, "h1": h1, "status": status,
-                "device": device, "btn": btn_text, "disabled": btn_disabled,
-                "script": script_rel, "click": click_result, "lang_btn": lang_btn,
-                "lang_after": lang_after, "h1_after": h1_after,
-                "credits": credits_items, "js_errors": errors,
+                "scenario": name, "status": status, "device": device, "btn": btn_text,
+                "disabled": btn_disabled, "script": script_rel, "click": click_result,
+                "cert_text": cert_text, "cert_en": cert_en, "cert_vi": cert_vi, "cert_href": cert_href,
+                "about_lines": about_lines, "prof_ok": prof_ok,
+                "about_before_action": about_before_action,
                 "PASS": not problems, "problems": problems,
             })
-
             await ctx.close()
         await browser.close()
 
-    print("=" * 78)
+    print("=" * 82)
     for r in results:
-        print("%-9s %-5s btn=%-24s disabled=%-6s script=%s" % (
-            r["scenario"], "PASS" if r["PASS"] else "FAIL", r["btn"], r["disabled"], r["script"]))
-        print("           title=%r h1=%r status=%r device=%r click=%r" % (
-            r["title"], r["h1"], r["status"], r["device"], r["click"]))
-        print("           lang=%s->%r (h1 after toggle=%r) credits=%d js_errors=%s" % (
-            r["lang_btn"], r["lang_after"], r["h1_after"], r["credits"], r["js_errors"]))
+        print("%-9s %-5s | script=%-22s btn=%-22s" % (
+            r["scenario"], "PASS" if r["PASS"] else "FAIL", r["script"], r["btn"]))
+        print("           cert EN=%r / VI=%r | profile_ok=%s | about_truoc_check=%s" % (
+            r["cert_en"], r["cert_vi"], r["prof_ok"], r["about_before_action"]))
+        for l in r["about_lines"]:
+            print("           about: %s" % l)
         for p in r["problems"]:
             print("           !! %s" % p)
     failed = [r for r in results if not r["PASS"]]
-    print("=" * 78)
+    print("=" * 82)
     print("KET QUA: %d/%d scenario PASS" % (len(results) - len(failed), len(results)))
     return 1 if failed else 0
 

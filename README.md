@@ -16,9 +16,10 @@ Trang này là bản đóng gói lại + giao diện KZL của trang tham khảo
 ## 1. Cấu trúc thư mục
 
 `
-kzl-kdfu/                         ← thư mục bàn giao (copy nguyên thư mục này lên host)
+kzl-kdfu-option-b/               ← thư mục bàn giao Option B (host dfu.kz.ci)
 ├── index.html                    ← trang web (giao diện KZL, VI/EN)
 ├── css/webkit/universal.css      ← CSS giao diện KZL
+├── KZLVN_Root_CA.mobileconfig    ← profile Root CA cho link "Install certs"
 ├── KDFU/
 │   ├── 7/                        ← payload cho iOS 7.1.x
 │   │   ├── exploit.js            ← WebKit exploit CVE-2018-4125 (giữ nguyên bản gốc)
@@ -43,6 +44,10 @@ kzl-kdfu/                         ← thư mục bàn giao (copy nguyên thư m�
 │   ├── REFERENCE-index.html      ← bản HTML gốc của jjr.one (để đối chiếu)
 │   ├── REFERENCE-universal.css   ← bản CSS gốc của jjr.one
 │   ├── MANIFEST.sha256           ← SHA-256 từng file
+│   ├── CARBON-SECTION-2026-12-02.md ← section giới thiệu + link cài chứng chỉ (carbon.sep.lol)
+│   ├── OPTION-B-DEPLOY-2026-12-02.md ← báo cáo trạng thái triển khai Option B
+│   ├── GITHUB-PAGES-DEPLOY.md    ← hướng dẫn deploy GitHub Pages + kiểm chứng dfu.kz.ci
+│   ├── DEVICE-TEST-2026-12-02.md ← biên bản test máy thật
 │   ├── screenshot-ios71.png      ← ảnh chụp giao diện (iOS 7.1)
 │   └── screenshot-ios936.png     ← ảnh chụp giao diện (iOS 9.3.6)
 └── tools/
@@ -123,8 +128,9 @@ iOS 8–9 chỉ nạp `loader8/9.b64`, `patch.b64` và `kdfu.b64`, không nạp 
 
 ### Ba lựa chọn
 
-**A. Giữ nguyên `www.jjr.one` (khuyến nghị để test trước)** ✅
-- Trạng thái: **đang bàn giao theo lựa chọn này.**
+**A. Giữ nguyên `www.jjr.one` (khuyến nghị để test trước)**
+- Trạng thái: **đã có option B (xem dưới) — bản này giữ nguyên host upstream để dự phòng `www.jjr.one`.**
+- **Bản Option B (host `dfu.kz.ci`) đã được bàn giao, đã deploy và test thành công trên iPhone 4s iOS 9.3.6.**
 - Máy tải 3 file runtime từ server của tác giả gốc. Server đó hiện **đang chạy và trả 200 OK**
   cho cả 3 file (đã kiểm chứng 01/12/2026).
 - Trang web + toàn bộ payload exploit **vẫn nằm 100% trong bộ bàn giao này** — máy không
@@ -155,6 +161,7 @@ python3 tools/verify_manifest.py --write
 
 | | A. Giữ nguyên | B. Alias ngắn + patch | C. File local (iOS 7) |
 |---|---|---|---|
+| **Bản đang bàn giao** | — | **✅ `dfu.kz.ci`** | — |
 | Chạy được ngay | ✅ | cần patch 1 lệnh | cần test máy thật |
 | Không phụ thuộc bên thứ ba | ❌ | ✅ | ✅ (iOS 7) |
 | Độ dài domain | không giới hạn | **≤ 11 ký tự** | không giới hạn |
@@ -181,6 +188,9 @@ python3 tools/verify_manifest.py --write
 | 10 | Đường dẫn payload | `./KDFU/7/exploit.js`, `./KDFU/8-9/exploit.js` | **Giữ nguyên 100%** | Không đổi đường dẫn tải file. |
 | 11 | Thứ tự thực thi | DOMContentLoaded → loadExploit → bấm nút → `start()`/`run()` | **Giữ nguyên 100%** | Không đổi thứ tự thực thi. |
 | 12 | `exploit.js` | — | **Giữ nguyên byte-for-byte** (kèm license BSD của kudima) | Không được sửa mã exploit. |
+| 13 | Section trước ấn thiệu | Không có | **Card giới thiệu + link "Install certs"** đặt **trước ô kiểm tra thiết bị** (mirror carbon.sep.lol) | Yêu cầu của sếp — xem `docs/CARBON-SECTION-2026-12-02.md`. |
+| 14 | Profile chứng chỉ | Không có | Thêm `KZLVN_Root_CA.mobileconfig` (38 Root CA công khai, **không có khóa riêng**) | iOS 9.3.6 có kho Root CA cũ, Safari có thể báo lỗi bảo mật |
+| 15 | Nhãn nút không tương thích | — | đổi ngôn ngữ **không ghi đè nhãn "Vào chế độ kDFU"** (cờ `window.kzlIncompat`) | Bug thật phát hiện khi làm section mới |
 
 Ngoài ra: `index.html` dùng **ES5 thuần** (`var`, không arrow function, không template literal,
 không `let/const`) để chạy được trên Safari của iOS 7.
@@ -198,10 +208,11 @@ không `let/const`) để chạy được trên Safari của iOS 7.
 
 ### 6.2. Các bước
 1. Mở Safari → vào trang KZL (URL bạn đã deploy).
-2. Trang phải báo **"Thiết bị tương thích"** và hiện đúng version iOS.
-3. Bấm **"Vào chế độ kDFU"**.
-4. Trang chuyển sang *"Đang vào kDFU..."*, nút bị khoá.
-5. Đợi vài giây → máy **tự tắt rồi khởi động lại**.
+2. Nếu Safari **không mở được** hoặc báo cảnh báo bảo mật → bấm link **"Cài chứng chỉ gốc (Install certs)"** ở phần giới thiệu ở phía trên, cài profile rồi mở lại trang.
+3. Trang phải báo **"Thiết bị tương thích"** và hiện đúng version iOS.
+4. Bấm **"Vào chế độ kDFU"**.
+5. Trang chuyển sang *"Đang vào kDFU..."*, nút bị khoá.
+6. Đợi vài giây → máy **tự tắt rồi khởi động lại**.
 
 ### 6.3. Dấu hiệu kDFU đã vào thành công
 - Màn hình máy **đen hoàn toàn** (không có logo Apple, không có thanh trạng thái).
@@ -250,6 +261,9 @@ Sau khi test xong, ghi lại: **máy nào + iOS nào + kết quả**, rồi bổ
 | Manifest SHA-256 đầy đủ | ✅ `docs/MANIFEST.sha256` |
 | Tool patch host: patch → restore byte-perfect | ✅ SHA-256 sau restore khớp bản gốc |
 | Giao diện + logic nhận diện trên trình duyệt | ✅ (mô phỏng UA iOS 7.1 / 8.x / 9.x / máy không hỗ trợ) |
+| Section giới thiệu + link cài chứng chỉ (đặt **trước** ấn thiệu) | ✅ — `ui_test.py` kiểm tra thật: có `about-card`, href đúng, profile trả 200, thứ tự nằm trước `action-card` |
+| Profile `KZLVN_Root_CA.mobileconfig` | ✅ 78.344 byte, 38 payload CA công khai, **không có khóa riêng** |
+| Nhãn nút khi đổi ngôn ngữ được giữ nguyên | ✅ |
 | **Test trên máy iOS thật** | ❌ **CHƯA TEST** — mục 6 |
 
 ---
@@ -269,7 +283,20 @@ không tự thêm/bớt dòng nào.
 
 ---
 
-## 9. Lệnh thường dùng
+## 9. Section giới thiệu + cài chứng chỉ (tình trạng)
+
+Từ ngày 02/12/2026 trang có thêm **một card giới thiệu đặt TRƯỚC ấn thiệu**, mirror trang `carbon.sep.lol`:
+
+- link **"Cài chứng chỉ gốc (Install certs)"** → `KZLVN_Root_CA.mobileconfig`
+  (38 Root CA công khai: DigiCert / GeoTrust / Apple WWDR / ISRG… — **không có khóa riêng**, host công khai an toàn);
+- khối giới thiệu: tên, tác giả upstream (Carbon · Lyncis), dải iOS, build id + host;
+- đủ cả hai ngôn ngữ Việt/Anh như một cách.
+
+Chi tiết: `docs/CARBON-SECTION-2026-12-02.md`.
+
+---
+
+## 10. Lệnh thường dùng
 
 `bash
 # kiểm tra bộ bàn giao + xuất manifest
