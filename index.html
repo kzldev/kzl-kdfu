@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>KZL kDFU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <link rel="stylesheet" href="css/webkit/universal.css">
+</head>
+
+<body>
+
+    <div class="card header-card">
+        <div class="brand-row">
+            <span class="brand-badge">KZL</span>
+            <button id="langBtn" class="lang-btn" type="button" onclick="toggleLang()">EN</button>
+        </div>
+        <h1 data-i18n="title">KZL kDFU</h1>
+        <div class="subtitle" data-i18n="subtitle">Dựa trên Lyncis/Carbon — đã sửa đổi để vào thẳng kDFU</div>
+        <div class="version-badge" data-i18n="support">Hỗ trợ iOS 7.1 - 9.3.6 (thiết bị 32-bit)</div>
+        <div class="author" data-i18n="author">Giao diện &amp; đóng gói: KZL</div>
+    </div>
+
+    <div class="card action-card">
+        <div class="status-box" id="statusBox">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText" data-i18n="statusChecking">Đang kiểm tra thiết bị...</span>
+        </div>
+
+        <div class="button-wrapper">
+            <button class="button kdfu-btn" id="runBtn" onclick="startKdfu()" data-i18n="btnStart">Vào chế độ kDFU</button>
+        </div>
+
+        <div class="info-text" id="deviceInfo"></div>
+        <div class="info-text" data-i18n="hint">Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.</div>
+    </div>
+
+    <div class="card changelog-card">
+        <h2 data-i18n="creditsTitle">Ghi công &amp; nguồn gốc</h2>
+        <ul class="credits">
+            <li><span class="credit-name" data-i18n="c1name">CVE-2018-4125</span> — <span data-i18n="c1desc">lỗ hổng WebKit RCE, phát hiện bởi WanderingGlitch</span></li>
+            <li><span class="credit-name" data-i18n="c2name">PoC gốc</span> — <span data-i18n="c2desc">kudima (github.com/kudima), BSD License, Copyright 2020 — giữ nguyên đầy đủ điều khoản trong exploit.js</span></li>
+            <li><span class="credit-name" data-i18n="c3name">Exploit rewrite</span> — <span data-i18n="c3desc">staturnz / staturnzz, tác giả Lyncis (github.com/staturnzz/lyncis)</span></li>
+            <li><span class="credit-name" data-i18n="c4name">Carbon</span> — <span data-i18n="c4desc">jailbreak untethered cho iOS 8.0 - 9.3.6 (32-bit)</span></li>
+            <li><span class="credit-name" data-i18n="c5name">Trang tham khảo</span> — <span data-i18n="c5desc">jjr.one/kdfu, tác giả 鸡精人 — bản gốc mà trang này dựa trên</span></li>
+            <li><span class="credit-name" data-i18n="c6name">kloader</span> — <span data-i18n="c6desc">winocm (ios-kexec-utils), bản Odysseus — dùng để nạp iBSS đã patch vào RAM</span></li>
+            <li><span class="credit-name" data-i18n="c7name">FirmwareBundles</span> — <span data-i18n="c7desc">bundle 32-bit từ OdysseusOTA / OdysseusOTA2</span></li>
+            <li><span class="credit-name" data-i18n="c8name">KZL</span> — <span data-i18n="c8desc">chỉ phụ trách giao diện, đóng gói và tài liệu. Không phải tác giả của mã exploit</span></li>
+        </ul>
+        <div class="notice" data-i18n="notice">Chỉ dùng để restore / downgrade chính máy của bạn. Không dùng cho mục đích khác.</div>
+    </div>
+
+    <div class="card changelog-card">
+        <h2 data-i18n="howTitle">Sau khi vào kDFU thì làm gì?</h2>
+        <ol class="steps">
+            <li data-i18n="h1">Giữ cáp USB, mở iTunes/Finder. Máy sẽ báo thiết bị ở chế độ Recovery/DFU (màn hình đen).</li>
+            <li data-i18n="h2">Chạy futurerestore hoặc Legacy iOS Kit để restore / downgrade.</li>
+            <li data-i18n="h3">Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.</li>
+        </ol>
+        <a href="https://www.jjr.one/downgrade" class="downgrade-link" data-i18n="refLink">Trang tham khảo: đổi version để hạ iOS 8.4.1</a>
+    </div>
+
+    <script>
+        var I18N = {
+            vi: {
+                title: "KZL kDFU",
+                subtitle: "Dựa trên Lyncis/Carbon — đã sửa đổi để vào thẳng kDFU",
+                support: "Hỗ trợ iOS 7.1 - 9.3.6 (thiết bị 32-bit)",
+                author: "Giao diện & đóng gói: KZL",
+                statusChecking: "Đang kiểm tra thiết bị...",
+                statusOk: "Thiết bị tương thích.",
+                statusNo: "Thiết bị không tương thích.",
+                btnStart: "Vào chế độ kDFU",
+                btnBusy: "Đang引导至 kDFU...",
+                btnFail: "Không tải được script",
+                btnIncompat: "Thiết bị không tương thích",
+                hint: "Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.",
+                creditsTitle: "Ghi công & nguồn gốc",
+                c1name: "CVE-2018-4125", c1desc: "lỗ hổng WebKit RCE, phát hiện bởi WanderingGlitch",
+                c2name: "PoC gốc", c2desc: "kudima (github.com/kudima), BSD License, Copyright 2020 — giữ nguyên đầy đủ điều khoản trong exploit.js",
+                c3name: "Exploit rewrite", c3desc: "staturnz / staturnzz, tác giả Lyncis (github.com/staturnzz/lyncis)",
+                c4name: "Carbon", c4desc: "jailbreak untethered cho iOS 8.0 - 9.3.6 (32-bit)",
+                c5name: "Trang tham khảo", c5desc: "jjr.one/kdfu, tác giả 鸡精人 — bản gốc mà trang này dựa trên",
+                c6name: "kloader", c6desc: "winocm (ios-kexec-utils), bản Odysseus — dùng để nạp iBSS đã patch vào RAM",
+                c7name: "FirmwareBundles", c7desc: "bundle 32-bit từ OdysseusOTA / OdysseusOTA2",
+                c8name: "KZL", c8desc: "chỉ phụ trách giao diện, đóng gói và tài liệu. Không phải tác giả của mã exploit",
+                notice: "Chỉ dùng để restore / downgrade chính máy của bạn. Không dùng cho mục đích khác.",
+                howTitle: "Sau khi vào kDFU thì làm gì?",
+                h1: "Giữ cáp USB, mở iTunes/Finder. Máy sẽ báo thiết bị ở chế độ Recovery/DFU (màn hình đen).",
+                h2: "Chạy futurerestore hoặc Legacy iOS Kit để restore / downgrade.",
+                h3: "Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.",
+                refLink: "Trang tham khảo: đổi version để hạ iOS 8.4.1",
+                device: "Thiết bị: {0} — iOS {1}"
+            },
+            en: {
+                title: "KZL kDFU",
+                subtitle: "Based on Lyncis/Carbon — modified to boot straight into kDFU",
+                support: "Supports iOS 7.1 - 9.3.6 (32-bit devices)",
+                author: "UI & packaging: KZL",
+                statusChecking: "Checking device...",
+                statusOk: "Device is compatible.",
+                statusNo: "Device is not compatible.",
+                btnStart: "Enter kDFU mode",
+                btnBusy: "Booting into kDFU...",
+                btnFail: "Failed to load script",
+                btnIncompat: "Device not compatible",
+                hint: "The device will reboot itself. Plug in a USB cable to your computer before tapping the button.",
+                creditsTitle: "Credits & origins",
+                c1name: "CVE-2018-4125", c1desc: "WebKit RCE vulnerability, discovered by WanderingGlitch",
+                c2name: "Original PoC", c2desc: "kudima (github.com/kudima), BSD License, Copyright 2020 — full terms retained in exploit.js",
+                c3name: "Exploit rewrite", c3desc: "staturnz / staturnzz, author of Lyncis (github.com/staturnzz/lyncis)",
+                c4name: "Carbon", c4desc: "untethered jailbreak for iOS 8.0 - 9.3.6 (32-bit)",
+                c5name: "Reference page", c5desc: "jjr.one/kdfu by 鸡精人 — the original page this one is based on",
+                c6name: "kloader", c6desc: "winocm (ios-kexec-utils), Odysseus build — used to bootstrap the patched iBSS into RAM",
+                c7name: "FirmwareBundles", c7desc: "32-bit bundles from OdysseusOTA / OdysseusOTA2",
+                c8name: "KZL", c8desc: "responsible for UI, packaging and docs only — not the author of the exploit code",
+                notice: "Use only to restore / downgrade your own device. Do not use it for anything else.",
+                howTitle: "What to do after entering kDFU",
+                h1: "Keep the USB cable plugged in and open iTunes/Finder. The device shows up in Recovery/DFU mode (black screen).",
+                h2: "Run futurerestore or Legacy iOS Kit to restore / downgrade.",
+                h3: "To leave kDFU: hold Power + Home for about 10 seconds until the device boots normally again.",
+                refLink: "Reference: change the version to downgrade to iOS 8.4.1",
+                device: "Device: {0} — iOS {1}"
+            }
+        };
+
+        var currentLang = "vi";
+
+        function t(key) {
+            var pack = I18N[currentLang] || I18N.vi;
+            if (pack[key] !== undefined) return pack[key];
+            return key;
+        }
+
+        function applyLang() {
+            var all = document.getElementsByTagName("*");
+            var i, el, key;
+            for (i = 0; i < all.length; i++) {
+                el = all[i];
+                if (!el.getAttribute) continue;
+                key = el.getAttribute("data-i18n");
+                if (!key) continue;
+                // khong ghi de chu nut khi da bam (dang boot hoac loi)
+                if (el.id === "runBtn" && window.kzlBusy) continue;
+                el.innerHTML = t(key);
+            }
+            var lb = document.getElementById("langBtn");
+            if (lb) lb.innerHTML = (currentLang === "vi") ? "EN" : "VI";
+            if (window.deviceLabel) {
+                var di = document.getElementById("deviceInfo");
+                if (di) di.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
+            }
+        }
+
+        function detectLang() {
+            var lang = navigator.language || navigator.userAgentLanguage || "vi";
+            currentLang = (lang.toLowerCase().indexOf("en") === 0) ? "en" : "vi";
+        }
+
+        function toggleLang() {
+            currentLang = (currentLang === "vi") ? "en" : "vi";
+            applyLang();
+            if (window.kzlStatus === "ok") setStatus("statusOk", "ok");
+            else if (window.kzlStatus === "no") setStatus("statusNo", "no");
+        }
+
+        function setStatus(key, kind) {
+            window.kzlStatus = kind;
+            var st = document.getElementById("statusText");
+            var sd = document.getElementById("statusDot");
+            if (st) st.innerHTML = t(key);
+            if (sd) sd.className = "status-dot" + (kind ? " dot-" + kind : "");
+        }
+
+        // ----- Loader (logic kept identical to the reference page) -----
+        var currentVer = null;
+
+        function is32BitIOS() {
+            var ua = navigator.appVersion;
+
+            if (!/iP(hone|od|ad)/.test(navigator.platform)) return false;
+
+            var is8or9 = /Version\/(8|9)\.0/.test(ua);
+
+            var is71 = /Version\/7\.0/.test(ua) && /OS 7_1/.test(ua);
+
+            if (is8or9 || is71) {
+                return true;
+            }
+
+            return false;
+        }
+
+        function getMajorVersion() {
+            var match = navigator.appVersion.match(/Version\/(\d+)\./);
+            return match ? parseInt(match[1], 10) : null;
+        }
+
+        function loadExploit(ver) {
+            var script = document.createElement('script');
+            if (ver === 7) {
+                script.src = "./KDFU/7/exploit.js";
+            } else {
+                script.src = "./KDFU/8-9/exploit.js";
+            }
+            document.head.appendChild(script);
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            var btn = document.getElementById('runBtn');
+            detectLang();
+            applyLang();
+
+            var pm = navigator.userAgent.match(/(iPhone|iPad|iPod touch)\s*\(?([^\);]*)\)?/);
+            window.deviceLabel = pm ? (pm[1] + " " + (pm[2] || "")) : navigator.platform;
+            var osv = navigator.userAgent.match(/OS\s+(\d+[_\d]*)/);
+            window.iosLabel = osv ? osv[1].replace(/_/g, ".") : "?";
+
+            if (!is32BitIOS()) {
+                btn.disabled = true;
+                btn.innerHTML = t("btnIncompat");
+                btn.style.backgroundColor = "#999";
+                setStatus("statusNo", "no");
+                var di = document.getElementById("deviceInfo");
+                if (di) di.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
+            } else {
+                currentVer = getMajorVersion();
+                loadExploit(currentVer);
+                setStatus("statusOk", "ok");
+                var di2 = document.getElementById("deviceInfo");
+                if (di2) di2.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
+            }
+        });
+
+        function startKdfu() {
+            var btn = document.getElementById('runBtn');
+            window.kzlBusy = true;
+            btn.innerHTML = t('btnBusy');
+            btn.disabled = true;
+
+            setTimeout(function () {
+                if (currentVer === 7) {
+                    // iOS 7 executes start()
+                    if (typeof start === 'function') {
+                        start();
+                    } else {
+                        btn.innerHTML = t("btnFail");
+                    }
+                } else {
+                    // iOS 8-9 execute run()
+                    if (typeof run === 'function') {
+                        run();
+                    } else {
+                        btn.innerHTML = t("btnFail");
+                    }
+                }
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>

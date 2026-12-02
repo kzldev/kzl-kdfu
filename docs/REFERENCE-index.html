@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>kDFU Mode</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <link rel="stylesheet" href="/css/webkit/universal.css">
+</head>
+
+<body>
+
+    <div class="card header-card">
+        <h1>kDFU Mode</h1>
+        <div class="subtitle">基于 Lyncis/Carbon 修改而来</div>
+        <div class="version-badge">支持 iOS 7.1 - 9.3.6 (32位设备)</div>
+        <div class="author" style="margin-top: 10px;">作者：鸡精人</div>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <div class="button-wrapper">
+            <button class="button kdfu-btn" id="runBtn" onclick="startKdfu()">进入 kDFU 模式</button>
+        </div>
+
+        <a href="https://www.jjr.one/downgrade" class="downgrade-link">
+            修改版本号降级 iOS8.4.1
+        </a>
+    </div>
+
+    <script>
+        var currentVer = null;
+
+        function is32BitIOS() {
+            var ua = navigator.appVersion;
+
+            if (!/iP(hone|od|ad)/.test(navigator.platform)) return false;
+
+
+            var is8or9 = /Version\/(8|9)\.0/.test(ua);
+
+            var is71 = /Version\/7\.0/.test(ua) && /OS 7_1/.test(ua);
+
+            if (is8or9 || is71) {
+                return true;
+            }
+
+            return false;
+        }
+
+        function getMajorVersion() {
+            var match = navigator.appVersion.match(/Version\/(\d+)\./);
+            return match ? parseInt(match[1], 10) : null;
+        }
+
+        // 动态加载脚本
+        function loadExploit(ver) {
+            var script = document.createElement('script');
+            if (ver === 7) {
+                script.src = "./KDFU/7/exploit.js";
+            } else {
+                script.src = "./KDFU/8-9/exploit.js";
+            }
+            document.head.appendChild(script);
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            var btn = document.getElementById('runBtn');
+            if (!is32BitIOS()) {
+                btn.disabled = true;
+                btn.innerText = "设备不兼容";
+                btn.style.backgroundColor = "#999";
+            } else {
+                currentVer = getMajorVersion();
+                loadExploit(currentVer);
+            }
+        });
+
+        function startKdfu() {
+            var btn = document.getElementById('runBtn');
+            btn.innerText = '正在引导至 kDFU';
+            btn.disabled = true;
+
+            setTimeout(function () {
+                if (currentVer === 7) {
+                    // iOS 7 执行 start()
+                    if (typeof start === 'function') {
+                        start();
+                    } else {
+                        btn.innerText = "脚本加载失败";
+                    }
+                } else {
+                    // iOS 8-9 执行 run()
+                    if (typeof run === 'function') {
+                        run();
+                    } else {
+                        btn.innerText = "脚本加载失败";
+                    }
+                }
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
