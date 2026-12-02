@@ -1,7 +1,41 @@
-# GitHub Pages deployment
+# Option B — GitHub Pages — dfu.kz.ci
 
-Custom domain: dfu.kz.ci
-DNS CNAME: dfu.kz.ci -> kzldev.github.io
-Publish main at /. Keep Enforce HTTPS disabled to allow legacy runtime HTTP downloads.
-KDFU/ and kdfu/ must remain separate paths.
-Runtime HTTP and HTTPS responses must match docs/MANIFEST.sha256 before physical device testing.
+Ngày: 02/12/2026. Đã hoàn tất chuyển hosting và kiểm chứng tải HTTP/HTTPS; chưa test kDFU trên thiết bị thật.
+
+## Hosting và DNS
+
+- Website HTTPS: https://dfu.kz.ci/
+- Website HTTP: http://dfu.kz.ci/
+- Repository: https://github.com/kzldev/kzl-kdfu
+- GitHub Pages source: main, thư mục /; .nojekyll giữ nguyên tên file và thư mục.
+- CNAME DNSHE: dfu.kz.ci → kzldev.github.io; TTL 600 giây.
+- CNAME trong repo: dfu.kz.ci.
+- Enforce HTTPS: false, theo yêu cầu cho phép legacy binary tải runtime HTTP trực tiếp.
+- Domain hết hạn theo DNSHE: 02/12/2027 14:21 (Asia/Saigon); cần gia hạn theo quy định nhà cung cấp.
+
+## Kiểm chứng
+
+- 16/16 file qua HTTP và 16/16 file qua HTTPS: HTTP 200, không theo redirect, khớp byte-for-byte với ZIP triển khai.
+- Chứng chỉ HTTPS được curl kiểm tra bình thường, không bỏ qua xác minh TLS.
+- Hai exploit.js giữ nguyên kích thước 9.495 / 10.181 byte và hash gốc.
+- Ba runtime giữ nguyên kích thước 1.192.096 / 52.064 / 1.762.816 byte và hash gốc.
+- KDFU/ và kdfu/ tồn tại riêng trong Git tree và trên host.
+- Hai kdfu.b64 chỉ đổi vùng chuỗi host thành dfu.kz.ci; toàn bộ byte ngoài vùng host giữ nguyên. Patch ngược khôi phục binary byte-perfect.
+- Manifest 16 file đã cập nhật: chỉ hai payload đổi hash, 14 file còn lại giữ nguyên.
+- License BSD kudima, ghi công và logic exploit giữ nguyên.
+- Kiểm tra logic bằng Node VM: iOS 7.1/8.4/9.3.6, iOS 6, desktop và VI/EN. Đây không phải Safari thật.
+
+## SHA-256 payload sau patch
+
+- `KDFU/7/kdfu.b64`: `20466ecfcdd05fd21a91c7d9ea5b20acb9e9b20573eba768166a1a1041479a17`
+- `KDFU/8-9/kdfu.b64`: `32d29f283db851cab316ccc5c378f275dc304b950f0cba379670d82392c09b30`
+
+## Test máy thật
+
+Chưa thực hiện; người dùng ghi thiết bị, phiên bản iOS, ngày và kết quả vào README mục 6.7. Chỉ xác nhận chức năng kDFU sau test trên máy thật.
+
+## Tài liệu lịch sử
+
+Cloudflare Pages từng phục vụ HTTPS thành công nhưng chuyển HTTP sang HTTPS, không phù hợp download_file_socket của payload iOS 8–9. Các báo cáo Pages/HTTP cũ chỉ là lịch sử và đã được thay thế bởi báo cáo GitHub Pages này.
+
+Chi tiết HTTP/HTTPS: github-final-verification.json. Manifest: MANIFEST.sha256.

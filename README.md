@@ -229,7 +229,7 @@ Giữ nút **Nguồn + Home** khoảng **10 giây** cho tới khi máy khởi đ
 
 ### 6.7. Ghi lại kết quả test
 
-**Bản dfu.kz.ci ngày 02/12/2026: chưa test máy thật.** Ba runtime HTTP đang trả 301 sang HTTPS trên Pages; cần xử lý trước khi test kDFU. Xem docs/OPTION-B-DEPLOY-2026-12-02.md.
+**Bản GitHub Pages dfu.kz.ci ngày 02/12/2026: chưa test máy thật.** HTTP và HTTPS đã kiểm chứng 16/16 file mỗi giao thức, runtime tải trực tiếp không redirect. Xem docs/GITHUB-PAGES-DEPLOY.md; ghi kết quả thực tế bên dưới.
 
 Sau khi test xong, ghi lại: **máy nào + iOS nào + kết quả**, rồi bổ sung vào mục này.
 
