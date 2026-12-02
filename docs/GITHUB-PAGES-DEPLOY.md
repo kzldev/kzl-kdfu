@@ -1,6 +1,6 @@
 # Option B — GitHub Pages — dfu.kz.ci
 
-Ngày: 02/12/2026. Đã hoàn tất chuyển hosting và kiểm chứng tải HTTP/HTTPS; chưa test kDFU trên thiết bị thật.
+Ngày: 02/12/2026. Đã hoàn tất chuyển hosting và kiểm chứng tải HTTP/HTTPS; người dùng báo test kDFU thành công trên iPhone 4s iOS 9.3.6.
 
 ## Hosting và DNS
 
@@ -32,7 +32,7 @@ Ngày: 02/12/2026. Đã hoàn tất chuyển hosting và kiểm chứng tải HT
 
 ## Test máy thật
 
-Chưa thực hiện; người dùng ghi thiết bị, phiên bản iOS, ngày và kết quả vào README mục 6.7. Chỉ xác nhận chức năng kDFU sau test trên máy thật.
+**Test máy thật — 02/12/2026:** iPhone 4s, iOS 9.3.6, trang dfu.kz.ci. Người dùng xác nhận đã vào được kDFU. Đây là kết quả do người dùng báo; lần kiểm tra độc lập của trợ lý, 3uTools vẫn hiện “Please connect your Apple device” và truy vấn IOUSB trên Mac chưa liệt kê thiết bị Apple/DFU. Chưa có xác nhận USB độc lập trong phiên kiểm tra này.
 
 ## Tài liệu lịch sử
 
