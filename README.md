@@ -1,12 +1,19 @@
-# KZL kDFU — Trang web vào thẳng kDFU cho iOS 32-bit
+# KZL kDFU
 
-Mở bằng Safari trên iPhone/iPad/iPod touch 32-bit chạy iOS 7.1 – 9.3.6, bấm một nút là máy tự khởi động lại vào kDFU (pwned iBSS) — không cần jailbreak trước, không cần cài tweak.
+Giao diện tiếng Việt và tiếng Anh cho dự án kDFU trên các thiết bị iOS 32-bit đời cũ. KZL phụ trách giao diện, đóng gói, công cụ kiểm tra và tài liệu.
 
-Trang này là bản đóng gói lại + giao diện KZL của trang tham khảo https://www.jjr.one/kdfu/ (tác giả: 鸡精人).
+## Tương thích và kiểm chứng
 
-**Trang live: https://dfu.kz.ci/ — repo: https://github.com/kzldev/kzl-kdfu**
+Dự án nhắm tới iPhone, iPad và iPod touch **32-bit** chạy **iOS 7.1–9.3.6**. Dải phiên bản này mô tả phạm vi dự án. Kết quả kiểm tra thiết bị thật hiện có trong repo là **iPhone 4s, iOS 9.3.6**, do người dùng ghi nhận ngày **02/12/2026**. Phiên kiểm tra chưa có xác nhận độc lập qua USB. [Biên bản thiết bị thật](docs/DEVICE-TEST-2026-12-02.md)
 
-**Đã test trên máy thật: iPhone 4s, iOS 9.3.6 — vào kDFU thành công (02/12/2026).**
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Ảnh chụp màn hình](#7-ảnh-chụp-màn-hình) | Giao diện trên kích thước màn hình iOS đời cũ |
+| [Kiểm chứng](#6-kiểm-chứng-đã-thực-hiện) | Phạm vi kiểm tra tệp và giao diện |
+| [Ghi công](#2-ghi-công-và-giấy-phép) | Nguồn upstream và giấy phép của từng thành phần |
+| [Báo lỗi](https://github.com/kzldev/kzl-kdfu/issues) | Phiên bản iOS, mẫu thiết bị và mô tả sự cố |
+
+Khi báo sự cố, hãy ghi phiên bản iOS đầy đủ và cho biết kết quả đến từ máy thật hay môi trường giả lập. Che số sê-ri và thông tin tài khoản nếu đính kèm ảnh.
 
 ## 1. Cấu trúc thư mục
 
@@ -51,7 +58,7 @@ kzl-kdfu/
     └── ui_test.py                     ← test giao diện + nhận diện trên trình duyệt
 ```
 
-## 2. Ghi công — code exploit KHÔNG phải của KZL
+## 2. Ghi công và giấy phép
 
 | Thành phần | Tác giả / nguồn |
 |---|---|
@@ -64,7 +71,7 @@ kzl-kdfu/
 | FirmwareBundles | bundle 32-bit từ OdysseusOTA / OdysseusOTA2 |
 | KZL | chỉ phụ trách giao diện, đóng gói, công cụ và tài liệu |
 
-KZL không phải tác giả của mã exploit. Đây là bản đóng gói của code công khai, giữ nguyên license BSD của kudima theo đúng yêu cầu của license.
+Các thành phần upstream giữ thông tin ghi công và giấy phép theo nguồn của từng tệp. Phần giao diện và tài liệu KZL được ghi riêng trong bảng trên.
 
 **Phạm vi sử dụng:** chỉ dùng để enter kDFU trên chính máy của bạn nhằm restore / downgrade máy cũ của bạn. Không dùng cho mục đích khác.
 
@@ -192,11 +199,11 @@ Sau khi test xong, ghi lại: máy nào + iOS nào + kết quả, rồi bổ sun
 
 ## 7. Ảnh chụp màn hình
 
-| iOS 7.1 | iOS 9.3.6 |
-|---|---|
-| docs/screenshot-ios71.png | docs/screenshot-ios936.png |
+Ảnh chụp từ Chromium, với user-agent iOS giả lập và khung hình 320 × 568. Ảnh minh họa giao diện và cách trang nhận diện trình duyệt.
 
-(ảnh chụp từ Chromium với user-agent iOS giả lập, viewport 320×568 — chỉ kiểm tra giao diện và logic nhận diện, không chạy exploit)
+| iOS 7.1 | iOS 9.3.6 |
+| --- | --- |
+| [Xem ảnh iOS 7.1](docs/screenshot-ios71.png) | [Xem ảnh iOS 9.3.6](docs/screenshot-ios936.png) |
 
 Lưu ý license: `KDFU/7/exploit.js` giữ nguyên header license BSD của kudima. `KDFU/8-9/exploit.js` bản gốc không có header license — bộ bàn giao giữ nguyên byte-for-byte, không tự thêm/bớt dòng nào.
 
@@ -204,7 +211,7 @@ Lưu ý license: `KDFU/7/exploit.js` giữ nguyên header license BSD của kudi
 
 Trang có một card giới thiệu đặt TRƯỚC ô kiểm tra thiết bị:
 
-- link "Cài chứng chỉ gốc (Install certs)" → `KZLVN_Root_CA.mobileconfig` (38 Root CA công khai: DigiCert / GeoTrust / Apple WWDR / ISRG… — không có khóa riêng, host công khai an toàn);
+- link "Cài chứng chỉ gốc (Install certs)" → `KZLVN_Root_CA.mobileconfig` (38 Root CA công khai: DigiCert / GeoTrust / Apple WWDR / ISRG… — chứa chứng chỉ công khai);
 - khối giới thiệu: tên, tác giả upstream (Carbon · Lyncis), dải iOS, build id + host;
 - đủ cả hai ngôn ngữ Việt/Anh như mọi phần khác.
 
