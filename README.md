@@ -15,6 +15,7 @@ Dự án nhắm tới iPhone, iPad và iPod touch **32-bit** chạy **iOS 7.1–
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Giới thiệu cho người dùng](docs/GIOI-THIEU-NGUOI-DUNG.md) | Hướng dẫn 3 bước, FAQ, xử lý khi không được |
 | [Chức năng mới 22/12/2026](docs/TOOLKIT-2026-12-22.md) | Hai tab, nút hành động chính, bản sao Lyncis/Carbon |
 | [Ảnh chụp màn hình](#7-ảnh-chụp-màn-hình) | Giao diện trên kích thước màn hình iOS đời cũ |
 | [Kiểm chứng](#6-kiểm-chứng-đã-thực-hiện) | Phạm vi kiểm tra tệp và giao diện |
@@ -51,6 +52,7 @@ kzl-kdfu/
 │   ├── kloader                        ← 52.064 byte
 │   └── FirmwareBundles.tar            ← 1.762.816 byte
 ├── docs/
+│   ├── GIOI-THIEU-NGUOI-DUNG.md       ← bản giới thiệu cho người dùng + bản ngắn để đăng
 │   ├── TOOLKIT-2026-12-22.md          ← chức năng mới: 2 tab, nút 1 bấm, bản sao Lyncis/Carbon
 │   ├── RESEARCH.md                    ← báo cáo nghiên cứu sâu (chuỗi tấn công, đối chiếu upstream)
 │   ├── REFERENCE-index.html           ← bản HTML gốc của jjr.one (để đối chiếu)
