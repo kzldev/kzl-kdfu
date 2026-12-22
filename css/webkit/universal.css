@@ -30,10 +30,10 @@ body {
 	background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
 }
 h1 {
-	font-size: 34px;
+	font-size: 30px;
 	font-weight: 400;
 	letter-spacing: -0.5px;
-	margin: 10px 0 6px;
+	margin: 6px 0 4px;
 	color: #000;
 }
 .subtitle {
@@ -369,23 +369,37 @@ li code, .info-text code {
 /* ---- The chung chi goc (dung chung cho ca 2 tab) ---- */
 .cert-card {
 	text-align: center;
-	padding: 18px 20px;
+	padding: 12px 16px;
 	border-color: #c7c6f0;
 	background: linear-gradient(180deg, #fbfbff 0%, #f4f4fd 100%);
 }
+.cert-row {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+}
 .cert-title {
-	font-size: 13px;
-	font-weight: 600;
-	color: #4342ad;
-	margin-bottom: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #3c3c43;
+	text-align: left;
 }
 .cert-card .cert-install {
-	margin-bottom: 4px;
+	margin-bottom: 0;
 	background-color: #fff;
+	min-width: 64px;
+	text-align: center;
 }
 .cert-card .info-text {
-	margin-top: 10px;
+	margin-top: 6px;
 	font-size: 12px;
+	text-align: left;
 }
 
 /* ---- Accessibility: focus ring + reduced motion (accessibility › Vision) ---- */
@@ -446,4 +460,43 @@ a:focus, button:focus {
 }
 .onepath-btn:active {
 	background-color: #0058bd;
+}
+
+.onepath-mirror {
+	font-size: 12px;
+	color: #4342ad;
+	margin-top: 3px;
+}
+.onepath-btn-alt {
+	background-color: #fff;
+	color: #0071ec;
+	border: 1px solid #0071ec;
+}
+.onepath-btn-alt:active {
+	background-color: #f0f6ff;
+}
+
+/* ---- Card 1 nut: hanh dong chinh ---- */
+.quick-card {
+	border-color: #c7c6f0;
+	background: #fff;
+}
+.quick-btn {
+	display: block;
+	text-decoration: none;
+	margin-top: 4px;
+}
+.quick-btn-off {
+	background-color: #aeaeb2;
+}
+.quick-btn-off:active {
+	background-color: #aeaeb2;
+}
+.quick-alt {
+	margin-top: 14px;
+	font-size: 14px;
+}
+.quick-alt a {
+	color: #0071ec;
+	text-decoration: none;
 }
