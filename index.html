@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="utf-8">
-    <title>KZL kDFU</title>
+    <title>KZL Toolkit — kDFU &amp; Aquila</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="description" content="KZL Toolkit — vào kDFU cho iOS 7.1-9.3.6 và hướng dẫn jailbreak Aquila cho iOS 4.3-7.1.2 trên thiết bị 32-bit.">
     <link rel="stylesheet" href="css/webkit/universal.css">
 </head>
 
@@ -15,69 +16,168 @@
             <span class="brand-badge">KZL</span>
             <button id="langBtn" class="lang-btn" type="button" onclick="toggleLang()">EN</button>
         </div>
-        <h1 data-i18n="title">KZL kDFU</h1>
-        <div class="subtitle" data-i18n="subtitle">Dựa trên Lyncis/Carbon — đã sửa đổi để vào thẳng kDFU</div>
-        <div class="version-badge" data-i18n="support">Hỗ trợ iOS 7.1 - 9.3.6 (thiết bị 32-bit)</div>
+        <h1 data-i18n="title">KZL Toolkit</h1>
+        <div class="subtitle" data-i18n="subtitle">kDFU cho iOS 7.1 - 9.3.6 · Jailbreak Aquila cho iOS 4.3 - 7.1.2</div>
+        <div class="version-badge" data-i18n="support">Dành cho thiết bị iOS 32-bit</div>
         <div class="author" data-i18n="author">Giao diện &amp; đóng gói: KZL</div>
     </div>
 
-    <div class="card about-card">
-        <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
-        <div class="about-block">
-            <div class="about-title" data-i18n="aboutTitle">KZL kDFU</div>
-            <div class="about-line" data-i18n="aboutAuthors">Carbon (@mineekdev &amp; @staturnzdev) · Lyncis (@staturnzdev)</div>
-            <div class="about-line" data-i18n="aboutSupport">iOS 7.1 - 9.3.6, 32-bit</div>
-            <div class="about-build" data-i18n="aboutBuild">build 2026-12-02 · dfu.kz.ci</div>
-        </div>
-        <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
+    <div class="tabs" role="tablist">
+        <button class="tab-btn tab-active" id="tabKdfu" type="button" role="tab" onclick="switchTab('kdfu')" data-i18n="tabKdfu">kDFU</button>
+        <button class="tab-btn" id="tabAquila" type="button" role="tab" onclick="switchTab('aquila')" data-i18n="tabAquila">Jailbreak</button>
     </div>
 
-    <div class="card action-card">
-        <div class="status-box" id="statusBox">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText" data-i18n="statusChecking">Đang kiểm tra thiết bị...</span>
+    <div class="panel" id="panelKdfu">
+
+        <div class="card about-card">
+            <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
+            <div class="about-block">
+                <div class="about-title" data-i18n="aboutTitle">KZL kDFU</div>
+                <div class="about-line" data-i18n="aboutAuthors">Carbon (@mineekdev &amp; @staturnzdev) · Lyncis (@staturnzdev)</div>
+                <div class="about-line" data-i18n="aboutSupport">iOS 7.1 - 9.3.6, 32-bit</div>
+                <div class="about-build" data-i18n="aboutBuild">build 2026-12-02 · dfu.kz.ci</div>
+            </div>
+            <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
         </div>
 
-        <div class="button-wrapper">
-            <button class="button kdfu-btn" id="runBtn" onclick="startKdfu()" data-i18n="btnStart">Vào chế độ kDFU</button>
+        <div class="card action-card">
+            <div class="status-box" id="statusBox">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText" data-i18n="statusChecking">Đang kiểm tra thiết bị...</span>
+            </div>
+
+            <div class="button-wrapper">
+                <button class="button kdfu-btn" id="runBtn" onclick="startKdfu()" data-i18n="btnStart">Vào chế độ kDFU</button>
+            </div>
+
+            <div class="info-text" id="deviceInfo"></div>
+            <div class="info-text" data-i18n="hint">Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.</div>
         </div>
 
-        <div class="info-text" id="deviceInfo"></div>
-        <div class="info-text" data-i18n="hint">Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.</div>
+        <div class="card changelog-card">
+            <h2 data-i18n="howTitle">Sau khi vào kDFU thì làm gì?</h2>
+            <ol class="steps">
+                <li data-i18n="h1">Giữ cáp USB, mở iTunes/Finder. Máy sẽ báo thiết bị ở chế độ Recovery/DFU (màn hình đen).</li>
+                <li data-i18n="h2">Chạy futurerestore hoặc Legacy iOS Kit để restore / downgrade.</li>
+                <li data-i18n="h3">Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.</li>
+            </ol>
+            <a href="https://www.jjr.one/downgrade" class="downgrade-link" data-i18n="refLink">Trang tham khảo: đổi version để hạ iOS 8.4.1</a>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="creditsTitle">Ghi công &amp; nguồn gốc</h2>
+            <ul class="credits">
+                <li><span class="credit-name" data-i18n="c1name">CVE-2018-4125</span> — <span data-i18n="c1desc">lỗ hổng WebKit RCE, phát hiện bởi WanderingGlitch</span></li>
+                <li><span class="credit-name" data-i18n="c2name">PoC gốc</span> — <span data-i18n="c2desc">kudima (github.com/kudima), BSD License, Copyright 2020 — giữ nguyên đầy đủ điều khoản trong exploit.js</span></li>
+                <li><span class="credit-name" data-i18n="c3name">Exploit rewrite</span> — <span data-i18n="c3desc">staturnz / staturnzz, tác giả Lyncis (github.com/staturnzz/lyncis)</span></li>
+                <li><span class="credit-name" data-i18n="c4name">Carbon</span> — <span data-i18n="c4desc">jailbreak untethered cho iOS 8.0 - 9.3.6 (32-bit)</span></li>
+                <li><span class="credit-name" data-i18n="c5name">Trang tham khảo</span> — <span data-i18n="c5desc">jjr.one/kdfu, tác giả 鸡精人 — bản gốc mà trang này dựa trên</span></li>
+                <li><span class="credit-name" data-i18n="c6name">kloader</span> — <span data-i18n="c6desc">winocm (ios-kexec-utils), bản Odysseus — dùng để nạp iBSS đã patch vào RAM</span></li>
+                <li><span class="credit-name" data-i18n="c7name">FirmwareBundles</span> — <span data-i18n="c7desc">bundle 32-bit từ OdysseusOTA / OdysseusOTA2</span></li>
+                <li><span class="credit-name" data-i18n="c8name">KZL</span> — <span data-i18n="c8desc">chỉ phụ trách giao diện, đóng gói và tài liệu. Không phải tác giả của mã exploit</span></li>
+            </ul>
+            <div class="notice" data-i18n="notice">Chỉ dùng để restore / downgrade chính máy của bạn. Không dùng cho mục đích khác.</div>
+        </div>
+
     </div>
 
-    <div class="card changelog-card">
-        <h2 data-i18n="creditsTitle">Ghi công &amp; nguồn gốc</h2>
-        <ul class="credits">
-            <li><span class="credit-name" data-i18n="c1name">CVE-2018-4125</span> — <span data-i18n="c1desc">lỗ hổng WebKit RCE, phát hiện bởi WanderingGlitch</span></li>
-            <li><span class="credit-name" data-i18n="c2name">PoC gốc</span> — <span data-i18n="c2desc">kudima (github.com/kudima), BSD License, Copyright 2020 — giữ nguyên đầy đủ điều khoản trong exploit.js</span></li>
-            <li><span class="credit-name" data-i18n="c3name">Exploit rewrite</span> — <span data-i18n="c3desc">staturnz / staturnzz, tác giả Lyncis (github.com/staturnzz/lyncis)</span></li>
-            <li><span class="credit-name" data-i18n="c4name">Carbon</span> — <span data-i18n="c4desc">jailbreak untethered cho iOS 8.0 - 9.3.6 (32-bit)</span></li>
-            <li><span class="credit-name" data-i18n="c5name">Trang tham khảo</span> — <span data-i18n="c5desc">jjr.one/kdfu, tác giả 鸡精人 — bản gốc mà trang này dựa trên</span></li>
-            <li><span class="credit-name" data-i18n="c6name">kloader</span> — <span data-i18n="c6desc">winocm (ios-kexec-utils), bản Odysseus — dùng để nạp iBSS đã patch vào RAM</span></li>
-            <li><span class="credit-name" data-i18n="c7name">FirmwareBundles</span> — <span data-i18n="c7desc">bundle 32-bit từ OdysseusOTA / OdysseusOTA2</span></li>
-            <li><span class="credit-name" data-i18n="c8name">KZL</span> — <span data-i18n="c8desc">chỉ phụ trách giao diện, đóng gói và tài liệu. Không phải tác giả của mã exploit</span></li>
-        </ul>
-        <div class="notice" data-i18n="notice">Chỉ dùng để restore / downgrade chính máy của bạn. Không dùng cho mục đích khác.</div>
-    </div>
+    <div class="panel panel-hidden" id="panelAquila">
 
-    <div class="card changelog-card">
-        <h2 data-i18n="howTitle">Sau khi vào kDFU thì làm gì?</h2>
-        <ol class="steps">
-            <li data-i18n="h1">Giữ cáp USB, mở iTunes/Finder. Máy sẽ báo thiết bị ở chế độ Recovery/DFU (màn hình đen).</li>
-            <li data-i18n="h2">Chạy futurerestore hoặc Legacy iOS Kit để restore / downgrade.</li>
-            <li data-i18n="h3">Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.</li>
-        </ol>
-        <a href="https://www.jjr.one/downgrade" class="downgrade-link" data-i18n="refLink">Trang tham khảo: đổi version để hạ iOS 8.4.1</a>
+        <div class="card about-card">
+            <div class="about-block">
+                <div class="about-title" data-i18n="aqTitle">Aquila</div>
+                <div class="about-line" data-i18n="aqAuthors">staturnzz (github.com/staturnzz/aquila) · MIT License</div>
+                <div class="about-line" data-i18n="aqSupport">Jailbreak untethered — iOS 4.3 - 7.1.2, tất cả thiết bị 32-bit</div>
+                <div class="about-build" data-i18n="aqBuild">Aquila 2.1.1 · chạy trên macOS / Windows</div>
+            </div>
+            <div class="notice" data-i18n="aqNote">Aquila là chương trình chạy trên máy tính, không chạy trong Safari. Bạn cần cáp USB và một máy Mac hoặc PC để jailbreak.</div>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="chooseTitle">Chọn đúng công cụ cho máy của bạn</h2>
+            <table class="matrix">
+                <thead>
+                    <tr>
+                        <th data-i18n="colDevice">Thiết bị</th>
+                        <th>kDFU<br><span class="col-sub">7.1 - 9.3.6</span></th>
+                        <th>Aquila<br><span class="col-sub">4.3 - 7.1.2</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-i18n="dev3gs">iPhone 3GS</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI4">iPhone 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI4s">iPhone 4s</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI5">iPhone 5 / 5c</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP1">iPad 1</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP2">iPad 2</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP3">iPad 3</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP4">iPad 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIPM">iPad mini 1</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devT4">iPod touch 4</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devT5">iPod touch 5</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                </tbody>
+            </table>
+            <ul class="credits">
+                <li><span class="credit-name" data-i18n="chooseKdfuName">Muốn vào DFU (pwned) để hạ iOS / restore</span> — <span data-i18n="chooseKdfuDesc">dùng tab kDFU ở trên: chỉ cần Safari, không cần máy tính lúc bấm nút.</span></li>
+                <li><span class="credit-name" data-i18n="chooseAqName">Muốn jailbreak để cài Cydia và dùng tiếp</span> — <span data-i18n="chooseAqDesc">dùng Aquila bên dưới: cần cáp USB và máy tính. Trên iOS 7.1.x thì hai công cụ đều dùng được, chọn theo mục đích.</span></li>
+            </ul>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="stepsTitle">Các bước jailbreak bằng Aquila</h2>
+            <ol class="steps">
+                <li data-i18n="s1">Cắm cáp USB giữa thiết bị và máy Mac / PC. Máy phải đang bật, đã activate, đã tắt mật khẩu.</li>
+                <li data-i18n="s2">Tải Aquila ở thẻ bên dưới, giải nén ra một file tên <code>aquila</code>.</li>
+                <li data-i18n="s3">Mở Terminal, chạy <code>chmod +x aquila &amp;&amp; ./aquila</code>. Trên macOS nếu bị chặn, bấm chuột phải vào file rồi chọn Open.</li>
+                <li data-i18n="s4">Trên thiết bị hiện hộp thoại “Trust This Computer?” — bấm Trust.</li>
+                <li data-i18n="s5">Đợi Aquila chạy xong; máy tự khởi động lại, trên màn hình có Cydia. Rút cáp.</li>
+            </ol>
+            <a href="https://ios.cfw.guide/installing-aquila" class="downgrade-link" data-i18n="guideLink">Hướng dẫn chính thức: ios.cfw.guide/installing-aquila</a>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="dlTitle">Tải Aquila</h2>
+            <a href="downloads/aquila/aquila_macos_2.1.1.zip" class="button dl-btn" data-i18n="dlMac">Tải Aquila 2.1.1 (macOS, ~10 MB)</a>
+            <a href="https://github.com/staturnzz/aquila/releases" class="downgrade-link" data-i18n="dlUpstream">Bản phát hành chính thức cho Windows / macOS (staturnzz/aquila)</a>
+            <div class="info-text" data-i18n="dlHint">Bản trong repo này là bản phát hành chính thức, giữ nguyên byte-for-byte; chỉ xem SHA-256 trong <code>downloads/aquila/SHA256SUMS.txt</code> nếu cần đối chiếu.</div>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="reqTitle">Yêu cầu trước khi chạy</h2>
+            <ul class="credits">
+                <li data-i18n="req1">Thiết bị 32-bit đang chạy iOS 4.3 – 7.1.2.</li>
+                <li data-i18n="req2">Máy Mac (macOS 10.13+) hoặc Windows, cộng cáp USB.</li>
+                <li data-i18n="req3">Đã activate, đã tắt passcode; nên sao lưu trước khi chạy.</li>
+                <li data-i18n="req4">Lần chạy đầu không làm qua Wi-Fi được — phải có USB.</li>
+            </ul>
+        </div>
+
+        <div class="card changelog-card">
+            <h2 data-i18n="aqCreditsTitle">Ghi công Aquila</h2>
+            <ul class="credits">
+                <li><span class="credit-name">staturnzz</span> — <span data-i18n="ac1">jailbreak và exploit</span></li>
+                <li><span class="credit-name">TaiG Jailbreak Team</span> — <span data-i18n="ac2">CVE-2014-4480 (afc race condition)</span></li>
+                <li><span class="credit-name">Kaspersky</span> — <span data-i18n="ac3">CVE-2023-32434 (kernel exploit)</span></li>
+                <li><span class="credit-name">comex</span> — <span data-i18n="ac4">ddi race condition và sandbox patch</span></li>
+                <li><span class="credit-name">planetbeing</span> — <span data-i18n="ac5">ios-jailbreak-patchfinder</span></li>
+                <li><span class="credit-name">evad3rs</span> — <span data-i18n="ac6">phương pháp bypass amfid</span></li>
+                <li><span class="credit-name">g1lbertJB team</span> — <span data-i18n="ac7">patched substrate cho iOS 5</span></li>
+                <li><span class="credit-name">KZL</span> — <span data-i18n="ac8">chỉ đóng gói hướng dẫn và đưa bản phát hành lên trang này</span></li>
+            </ul>
+            <div class="notice" data-i18n="aqNotice">Aquila phát hành theo giấy phép MIT, không bảo hành. Chỉ dùng trên máy của bạn.</div>
+        </div>
+
     </div>
 
     <script>
         var I18N = {
             vi: {
-                title: "KZL kDFU",
-                subtitle: "Dựa trên Lyncis/Carbon — đã sửa đổi để vào thẳng kDFU",
-                support: "Hỗ trợ iOS 7.1 - 9.3.6 (thiết bị 32-bit)",
+                title: "KZL Toolkit",
+                subtitle: "kDFU cho iOS 7.1 - 9.3.6 · Jailbreak Aquila cho iOS 4.3 - 7.1.2",
+                support: "Dành cho thiết bị iOS 32-bit",
                 author: "Giao diện & đóng gói: KZL",
+                tabKdfu: "kDFU",
+                tabAquila: "Jailbreak",
                 statusChecking: "Đang kiểm tra thiết bị...",
                 statusOk: "Thiết bị tương thích.",
                 statusNo: "Thiết bị không tương thích.",
@@ -107,13 +207,50 @@
                 h2: "Chạy futurerestore hoặc Legacy iOS Kit để restore / downgrade.",
                 h3: "Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.",
                 refLink: "Trang tham khảo: đổi version để hạ iOS 8.4.1",
-                device: "Thiết bị: {0} — iOS {1}"
+                device: "Thiết bị: {0} — iOS {1}",
+                aqTitle: "Aquila",
+                aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
+                aqSupport: "Jailbreak untethered — iOS 4.3 - 7.1.2, tất cả thiết bị 32-bit",
+                aqBuild: "Aquila 2.1.1 · chạy trên macOS / Windows",
+                aqNote: "Aquila là chương trình chạy trên máy tính, không chạy trong Safari. Bạn cần cáp USB và một máy Mac hoặc PC để jailbreak.",
+                chooseTitle: "Chọn đúng công cụ cho máy của bạn",
+                colDevice: "Thiết bị",
+                dev3gs: "iPhone 3GS", devI4: "iPhone 4", devI4s: "iPhone 4s", devI5: "iPhone 5 / 5c",
+                devIP1: "iPad 1", devIP2: "iPad 2", devIP3: "iPad 3", devIP4: "iPad 4", devIPM: "iPad mini 1",
+                devT4: "iPod touch 4", devT5: "iPod touch 5",
+                chooseKdfuName: "Muốn vào DFU (pwned) để hạ iOS / restore",
+                chooseKdfuDesc: "dùng tab kDFU ở trên: chỉ cần Safari, không cần máy tính lúc bấm nút.",
+                chooseAqName: "Muốn jailbreak để cài Cydia và dùng tiếp",
+                chooseAqDesc: "dùng Aquila bên dưới: cần cáp USB và máy tính. Trên iOS 7.1.x thì hai công cụ đều dùng được, chọn theo mục đích.",
+                stepsTitle: "Các bước jailbreak bằng Aquila",
+                s1: "Cắm cáp USB giữa thiết bị và máy Mac / PC. Máy phải đang bật, đã activate, đã tắt mật khẩu.",
+                s2: "Tải Aquila ở thẻ bên dưới, giải nén ra một file tên <code>aquila</code>.",
+                s3: "Mở Terminal, chạy <code>chmod +x aquila &amp;&amp; ./aquila</code>. Trên macOS nếu bị chặn, bấm chuột phải vào file rồi chọn Open.",
+                s4: "Trên thiết bị hiện hộp thoại “Trust This Computer?” — bấm Trust.",
+                s5: "Đợi Aquila chạy xong; máy tự khởi động lại, trên màn hình có Cydia. Rút cáp.",
+                guideLink: "Hướng dẫn chính thức: ios.cfw.guide/installing-aquila",
+                dlTitle: "Tải Aquila",
+                dlMac: "Tải Aquila 2.1.1 cho macOS (~10 MB)",
+                dlUpstream: "Bản phát hành chính thức cho Windows / macOS (staturnzz/aquila)",
+                dlHint: "Bản trong repo này là bản phát hành chính thức, giữ nguyên byte-for-byte; đối chiếu SHA-256 trong <code>downloads/aquila/SHA256SUMS.txt</code> nếu cần.",
+                reqTitle: "Yêu cầu trước khi chạy",
+                req1: "Thiết bị 32-bit đang chạy iOS 4.3 – 7.1.2.",
+                req2: "Máy Mac (macOS 10.13+) hoặc Windows, cộng cáp USB.",
+                req3: "Đã activate, đã tắt passcode; nên sao lưu trước khi chạy.",
+                req4: "Lần chạy đầu không làm qua Wi-Fi được — phải có USB.",
+                aqCreditsTitle: "Ghi công Aquila",
+                ac1: "jailbreak và exploit", ac2: "CVE-2014-4480 (afc race condition)", ac3: "CVE-2023-32434 (kernel exploit)",
+                ac4: "ddi race condition và sandbox patch", ac5: "ios-jailbreak-patchfinder", ac6: "phương pháp bypass amfid",
+                ac7: "patched substrate cho iOS 5", ac8: "chỉ đóng gói hướng dẫn và đưa bản phát hành lên trang này",
+                aqNotice: "Aquila phát hành theo giấy phép MIT, không bảo hành. Chỉ dùng trên máy của bạn."
             },
             en: {
-                title: "KZL kDFU",
-                subtitle: "Based on Lyncis/Carbon — modified to boot straight into kDFU",
-                support: "Supports iOS 7.1 - 9.3.6 (32-bit devices)",
+                title: "KZL Toolkit",
+                subtitle: "kDFU for iOS 7.1 - 9.3.6 · Aquila jailbreak for iOS 4.3 - 7.1.2",
+                support: "For 32-bit iOS devices",
                 author: "UI & packaging: KZL",
+                tabKdfu: "kDFU",
+                tabAquila: "Jailbreak",
                 statusChecking: "Checking device...",
                 statusOk: "Device is compatible.",
                 statusNo: "Device is not compatible.",
@@ -143,7 +280,42 @@
                 h2: "Run futurerestore or Legacy iOS Kit to restore / downgrade.",
                 h3: "To leave kDFU: hold Power + Home for about 10 seconds until the device boots normally again.",
                 refLink: "Reference: change the version to downgrade to iOS 8.4.1",
-                device: "Device: {0} — iOS {1}"
+                device: "Device: {0} — iOS {1}",
+                aqTitle: "Aquila",
+                aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
+                aqSupport: "Untethered jailbreak — iOS 4.3 - 7.1.2, all 32-bit devices",
+                aqBuild: "Aquila 2.1.1 · runs on macOS / Windows",
+                aqNote: "Aquila is a desktop program; it does not run inside Safari. You need a USB cable and a Mac or PC to jailbreak.",
+                chooseTitle: "Pick the right tool for your device",
+                colDevice: "Device",
+                dev3gs: "iPhone 3GS", devI4: "iPhone 4", devI4s: "iPhone 4s", devI5: "iPhone 5 / 5c",
+                devIP1: "iPad 1", devIP2: "iPad 2", devIP3: "iPad 3", devIP4: "iPad 4", devIPM: "iPad mini 1",
+                devT4: "iPod touch 4", devT5: "iPod touch 5",
+                chooseKdfuName: "You want pwned DFU to downgrade / restore",
+                chooseKdfuDesc: "use the kDFU tab above: Safari is enough, no computer needed while tapping the button.",
+                chooseAqName: "You want a jailbreak with Cydia to keep using the device",
+                chooseAqDesc: "use Aquila below: needs a USB cable and a computer. On iOS 7.1.x both tools work — pick by goal.",
+                stepsTitle: "Jailbreaking with Aquila",
+                s1: "Connect the device over USB to your Mac / PC. It must be booted, activated and have no passcode.",
+                s2: "Download Aquila in the card below and unzip it to a file named <code>aquila</code>.",
+                s3: "In Terminal run <code>chmod +x aquila &amp;&amp; ./aquila</code>. On macOS, if Gatekeeper blocks it, right-click the file and choose Open.",
+                s4: "The device shows “Trust This Computer?” — tap Trust.",
+                s5: "Wait for Aquila to finish; the device reboots into Cydia. Unplug the cable.",
+                guideLink: "Official guide: ios.cfw.guide/installing-aquila",
+                dlTitle: "Download Aquila",
+                dlMac: "Download Aquila 2.1.1 for macOS (~10 MB)",
+                dlUpstream: "Official release for Windows / macOS (staturnzz/aquila)",
+                dlHint: "The copy in this repo is the unmodified official release; compare SHA-256 in <code>downloads/aquila/SHA256SUMS.txt</code> if needed.",
+                reqTitle: "Before you start",
+                req1: "A 32-bit device running iOS 4.3 – 7.1.2.",
+                req2: "A Mac (macOS 10.13+) or Windows PC, plus a USB cable.",
+                req3: "Activated, no passcode; back up first.",
+                req4: "The first run cannot be wireless — USB is required.",
+                aqCreditsTitle: "Aquila credits",
+                ac1: "jailbreak and exploit", ac2: "CVE-2014-4480 (afc race condition)", ac3: "CVE-2023-32434 (kernel exploit)",
+                ac4: "ddi race condition and sandbox patch", ac5: "ios-jailbreak-patchfinder", ac6: "amfid bypass method",
+                ac7: "patched substrate for iOS 5", ac8: "packaging the guide and hosting the release here only",
+                aqNotice: "Aquila is released under the MIT license, with no warranty. Use it on your own device only."
             }
         };
 
@@ -202,6 +374,22 @@
             if (sd) sd.className = "status-dot" + (kind ? " dot-" + kind : "");
         }
 
+        // ----- Tab: kDFU / Aquila -----
+        function switchTab(name) {
+            var isAq = (name === "aquila");
+            window.kzlTab = isAq ? "aquila" : "kdfu";
+            var kp = document.getElementById("panelKdfu");
+            var ap = document.getElementById("panelAquila");
+            var kb = document.getElementById("tabKdfu");
+            var ab = document.getElementById("tabAquila");
+            if (kp) kp.className = isAq ? "panel panel-hidden" : "panel";
+            if (ap) ap.className = isAq ? "panel" : "panel panel-hidden";
+            if (kb) kb.className = isAq ? "tab-btn" : "tab-btn tab-active";
+            if (ab) ab.className = isAq ? "tab-btn tab-active" : "tab-btn";
+            if (kb) kb.setAttribute("aria-selected", isAq ? "false" : "true");
+            if (ab) ab.setAttribute("aria-selected", isAq ? "true" : "false");
+        }
+
         // ----- Loader (logic kept identical to the reference page) -----
         var currentVer = null;
 
@@ -242,7 +430,7 @@
             applyLang();
 
             var pm = navigator.userAgent.match(/(iPhone|iPad|iPod touch)\s*\(?([^\);]*)\)?/);
-            window.deviceLabel = pm ? (pm[1] + " " + (pm[2] || "")) : navigator.platform;
+            window.deviceLabel = pm ? (pm[1] + " " + (pm[2] || "")).replace(/\s+$/, "") : navigator.platform;
             var osv = navigator.userAgent.match(/OS\s+(\d+[_\d]*)/);
             window.iosLabel = osv ? osv[1].replace(/_/g, ".") : "?";
 
@@ -254,13 +442,19 @@
                 setStatus("statusNo", "no");
                 var di = document.getElementById("deviceInfo");
                 if (di) di.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
+                switchTab("aquila");
             } else {
                 currentVer = getMajorVersion();
                 loadExploit(currentVer);
                 setStatus("statusOk", "ok");
                 var di2 = document.getElementById("deviceInfo");
                 if (di2) di2.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
+                switchTab("kdfu");
             }
+
+            // link chia se: #jailbreak / #kdfu
+            if (window.location.hash === "#jailbreak") switchTab("aquila");
+            else if (window.location.hash === "#kdfu") switchTab("kdfu");
         });
 
         function startKdfu() {
