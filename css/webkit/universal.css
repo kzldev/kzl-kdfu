@@ -266,3 +266,97 @@ ol.steps li {
 	color: #aeaeb2;
 	margin-top: 6px;
 }
+
+/* ---- Tab kDFU / Aquila ---- */
+.tabs {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	margin-bottom: 20px;
+	padding: 4px;
+	background-color: #e4e4ea;
+	border-radius: 12px;
+}
+.tab-btn {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	-webkit-box-flex: 1;
+	-webkit-flex: 1 1 0;
+	flex: 1 1 0;
+	background-color: transparent;
+	border: none;
+	color: #3c3c43;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	padding: 10px 6px;
+	border-radius: 9px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.tab-btn.tab-active {
+	background-color: #fff;
+	color: #5856d6;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+.panel-hidden {
+	display: none;
+}
+.matrix {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	font-size: 13px;
+	margin-bottom: 8px;
+}
+.matrix th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: #6c6c70;
+	padding: 8px 6px;
+	border-bottom: 1px solid #e5e5ea;
+	vertical-align: bottom;
+}
+.matrix th:first-child {
+	width: 42%;
+}
+.matrix .col-sub {
+	font-weight: 400;
+	color: #aeaeb2;
+	font-size: 11px;
+}
+.matrix td {
+	word-wrap: break-word;
+	padding: 9px 6px;
+	border-bottom: 1px solid #f0f0f2;
+	color: #1c1c1e;
+}
+.matrix tr:last-child td {
+	border-bottom: none;
+}
+.matrix .cell-yes {
+	color: #248a3d;
+	font-weight: 600;
+}
+.matrix .cell-no {
+	color: #aeaeb2;
+}
+.dl-btn {
+	display: block;
+	margin: 4px 0 2px;
+	text-decoration: none;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+	background: #f2f2f7;
+	padding: 1px 4px;
+	border-radius: 4px;
+	word-break: break-all;
+}
+li code, .info-text code {
+	font-size: 11px;
+}

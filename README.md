@@ -1,6 +1,13 @@
-# KZL kDFU
+# KZL Toolkit — kDFU & Aquila
 
-Giao diện tiếng Việt và tiếng Anh cho dự án kDFU trên các thiết bị iOS 32-bit đời cũ. KZL phụ trách giao diện, đóng gói, công cụ kiểm tra và tài liệu.
+Trang tĩnh tiếng Việt / tiếng Anh cho hai công cụ iOS 32-bit, chia thành hai tab trên cùng một trang:
+
+| Tab | Công cụ | Dải iOS | Cách chạy |
+| --- | --- | --- | --- |
+| **kDFU** | đưa máy vào DFU đã pwn để restore / downgrade | 7.1 - 9.3.6 | chỉ cần Safari trên máy |
+| **Jailbreak** | Aquila — jailbreak untethered | 4.3 - 7.1.2 | cần Mac/Windows + cáp USB |
+
+KZL phụ trách giao diện, đóng gói, hướng dẫn và công cụ kiểm tra cho cả hai; mã exploit và binary đều của upstream (xem mục ghi công).
 
 ## Tương thích và kiểm chứng
 
@@ -19,8 +26,9 @@ Khi báo sự cố, hãy ghi phiên bản iOS đầy đủ và cho biết kết 
 
 ```
 kzl-kdfu/
-├── index.html                         ← trang web (giao diện KZL, VI/EN)
+├── index.html                         ← trang web 2 tab kDFU / Jailbreak (VI/EN)
 ├── css/webkit/universal.css           ← CSS giao diện KZL
+├── downloads/aquila/                  ← bản phát hành Aquila chính thức + SHA256SUMS.txt
 ├── KZLVN_Root_CA.mobileconfig         ← profile Root CA cho link "Install certs"
 ├── KDFU/
 │   ├── 7/                             ← payload cho iOS 7.1.x
@@ -196,6 +204,22 @@ Sau khi test xong, ghi lại: máy nào + iOS nào + kết quả, rồi bổ sun
 | Profile KZLVN_Root_CA.mobileconfig | ✅ 78.344 byte, 38 payload CA công khai, không có khóa riêng |
 | Nhãn nút khi đổi ngôn ngữ được giữ nguyên | ✅ |
 | Test trên máy iOS thật | ✅ iPhone 4s iOS 9.3.6 — vào kDFU thành công (02/12/2026, mục 5.7) |
+
+## 6b. Tab Jailbreak (Aquila)
+
+Tab thứ hai của trang là hướng dẫn + bản phát hành chính thức của
+[Aquila](https://github.com/staturnzz/aquila) (MIT, tác giả staturnzz) — jailbreak untethered
+cho iOS 4.3 - 7.1.2. Nội dung tab:
+
+- bảng chọn công cụ theo thiết bị (kDFU hay Aquila), kèm dải iOS của từng công cụ;
+- các bước jailbreak, yêu cầu trước khi chạy, lưu ý lần đầu **bắt buộc có cáp USB**;
+- link tải `downloads/aquila/aquila_macos_2.1.1.zip` (bản phát hành chính thức, giữ nguyên
+  byte-for-byte, SHA-256 ở `downloads/aquila/SHA256SUMS.txt`), kèm link release upstream cho Windows;
+- ghi công đầy đủ (staturnzz, TaiG, Kaspersky, comex, planetbeing, evad3rs, g1lbertJB).
+
+Aquila là chương trình **chạy trên máy tính**, không chạy trong Safari — tab này đặt hai công cụ
+cạnh nhau để người dùng iOS 7.1.x chọn đúng đường, chứ không gộp hai engine làm một.
+Link chia sẻ trực tiếp: `/#jailbreak` và `/#kdfu`.
 
 ## 7. Ảnh chụp màn hình
 
