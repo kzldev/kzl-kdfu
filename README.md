@@ -29,6 +29,7 @@ kzl-kdfu/
 ├── index.html                         ← trang web 2 tab kDFU / Jailbreak (VI/EN)
 ├── css/webkit/universal.css           ← CSS giao diện KZL
 ├── downloads/aquila/                  ← bản phát hành Aquila chính thức + SHA256SUMS.txt
+├── jailbreak/lyncis/                  ← bản sao Lyncis (GPL-3) để jailbreak 1 nút, xem NOTICE.md
 ├── KZLVN_Root_CA.mobileconfig         ← profile Root CA cho link "Install certs"
 ├── KDFU/
 │   ├── 7/                             ← payload cho iOS 7.1.x
@@ -220,6 +221,18 @@ cho iOS 4.3 - 7.1.2. Nội dung tab:
 Aquila là chương trình **chạy trên máy tính**, không chạy trong Safari — tab này đặt hai công cụ
 cạnh nhau để người dùng iOS 7.1.x chọn đúng đường, chứ không gộp hai engine làm một.
 Link chia sẻ trực tiếp: `/#jailbreak` và `/#kdfu`.
+
+### 6c. Tự host Lyncis (jailbreak 1 nút)
+
+`jailbreak/lyncis/` và `jailbreak/carbon/` là **bản sao** của https://lyncisjb.com và
+https://carbon.sep.lol (tải 22/12/2026), để người dùng bấm một nút ngay trên `dfu.kz.ci`. Lyncis
+phát hành theo **GPL-3.0** (Staturnz 2025); Carbon **không nêu giấy phép** — KZL giữ nguyên ghi công
+và sẽ gỡ nếu tác giả yêu cầu.
+
+Hai bản sao chỉ khác bản gốc **đúng một dòng mỗi bản**, liệt kê ở `jailbreak/NOTICE.md` cùng hash
+sha256 từng file: Lyncis đổi đường dẫn payload từ tuyệt đối sang tương đối (bản gốc dùng
+`/resources/jailbreak/...` nên 404 khi đặt dưới sub-path), Carbon đổi redirect iOS 7 về bản sao
+nội bộ.
 
 ## 7. Ảnh chụp màn hình
 

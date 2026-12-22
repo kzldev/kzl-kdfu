@@ -18,15 +18,29 @@
         </div>
         <h1 data-i18n="title">KZL Toolkit</h1>
         <div class="subtitle" data-i18n="subtitle">kDFU cho iOS 7.1 - 9.3.6 · Jailbreak Aquila cho iOS 4.3 - 7.1.2</div>
-        <div class="version-badge" data-i18n="support">Dành cho thiết bị iOS 32-bit</div>
         <div class="author" data-i18n="author">Giao diện &amp; đóng gói: KZL</div>
     </div>
 
     <div class="card cert-card">
-        <div class="cert-title" data-i18n="certTitle">Bước đầu tiên · Chứng chỉ gốc (chỉ iOS 9.3.6)</div>
-        <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
-        <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
-        <div class="info-text" data-i18n="certBoth">Cần cho cả hai tab: trang phải mở được thì mới vào kDFU hay tải Aquila được.</div>
+        <div class="cert-row">
+            <span class="cert-title" data-i18n="certTitle">Chứng chỉ gốc (iOS 9.3.6)</span>
+            <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài</a>
+        </div>
+        <div class="info-text" data-i18n="installCertsHint">Chỉ cần khi trang không mở được hoặc Safari báo lỗi bảo mật.</div>
+    </div>
+
+    <div class="card action-card quick-card">
+        <div class="status-box" id="quickBox">
+            <span class="status-dot" id="quickDot"></span>
+            <span id="quickStatus" data-i18n="quickChecking">Đang nhận diện máy...</span>
+        </div>
+        <div class="button-wrapper">
+            <a class="button quick-btn" id="quickBtn" href="#" data-i18n="quickJailbreak">Jailbreak ngay</a>
+        </div>
+        <div class="info-text" id="quickNote"></div>
+        <div class="quick-alt" id="quickAlt">
+            <a href="#kdfu" onclick="switchTab('kdfu');return false;" data-i18n="quickKdfu">Chỉ muốn hạ iOS / restore? Dùng kDFU</a>
+        </div>
     </div>
 
     <div class="tabs" role="tablist">
@@ -96,15 +110,17 @@
                     <div>
                         <div class="onepath-name">Lyncis</div>
                         <div class="onepath-range" data-i18n="lyncisRange">iOS 7.1 - 7.1.2</div>
+                        <div class="onepath-mirror" data-i18n="lyncisMirror">Bản sao trên chính trang này (GPL-3)</div>
                     </div>
-                    <a class="onepath-btn" href="https://lyncisjb.com/" data-i18n="openLyncis">Mở lyncisjb.com</a>
+                    <a class="onepath-btn" href="jailbreak/lyncis/" data-i18n="openLyncis">Jailbreak ngay</a>
                 </div>
                 <div class="onepath-row">
                     <div>
                         <div class="onepath-name">Carbon</div>
                         <div class="onepath-range" data-i18n="carbonRange">iOS 8.0 - 9.3.6</div>
+                        <div class="onepath-mirror" data-i18n="carbonMirror">Bản sao trên chính trang này</div>
                     </div>
-                    <a class="onepath-btn" href="https://carbon.sep.lol/" data-i18n="openCarbon">Mở carbon.sep.lol</a>
+                    <a class="onepath-btn" href="jailbreak/carbon/" data-i18n="openCarbon">Jailbreak ngay</a>
                 </div>
             </div>
             <div class="info-text" data-i18n="oneTapHint">Cùng một mẹo WebKit như kDFU, nhưng payload là bộ cài jailbreak chứ không phải iBSS. Safari crash hoặc trang tự tải lại mà chưa có Cydia thì bấm lại.</div>
@@ -182,6 +198,16 @@
         </div>
 
         <div class="card changelog-card">
+            <h2 data-i18n="mirrorTitle">Bản sao &amp; nguồn</h2>
+            <div class="info-text" data-i18n="mirrorIntro">Ba công cụ dưới đây đều đã được KZL sao lưu lên chính máy chủ này để bấm là chạy, không phải sang trang khác.</div>
+            <ul class="credits">
+                <li><span class="credit-name">Lyncis</span> — <span data-i18n="mirrorLyncis">Lyncis — staturnzz · GPL-3 · sao lưu 22/12/2026</span> · <a href="https://lyncisjb.com/" data-i18n="mirrorUpstream">Trang gốc:</a> lyncisjb.com</li>
+                <li><span class="credit-name">Carbon</span> — <span data-i18n="mirrorCarbon">Carbon — @mineekdev &amp; @staturnzdev · chưa nêu giấy phép · sao lưu 22/12/2026</span> · <a href="https://carbon.sep.lol/">carbon.sep.lol</a></li>
+                <li><span class="credit-name">Aquila</span> — <span data-i18n="mirrorAquila">Aquila — staturnzz · MIT · bản phát hành chính thức</span> · <a href="https://github.com/staturnzz/aquila">github.com/staturnzz/aquila</a></li>
+            </ul>
+        </div>
+
+        <div class="card changelog-card">
             <h2 data-i18n="aqCreditsTitle">Ghi công Aquila</h2>
             <ul class="credits">
                 <li><span class="credit-name">staturnzz</span> — <span data-i18n="ac1">jailbreak và exploit</span></li>
@@ -215,10 +241,24 @@
                 btnFail: "Không tải được script",
                 btnIncompat: "Thiết bị không tương thích",
                 hint: "Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.",
-                installCerts: "Cài chứng chỉ gốc (Install certs)",
-                certTitle: "Bước đầu tiên · Chứng chỉ gốc (chỉ iOS 9.3.6)",
-                certBoth: "Cần cho cả hai tab: trang phải mở được thì mới vào kDFU hay tải Aquila được.",
-                installCertsHint: "iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.",
+                installCerts: "Cài",
+                quickChecking: "Đang nhận diện máy...",
+                quickJailbreak: "Jailbreak ngay",
+                quickKdfu: "Hạ iOS / restore? Dùng kDFU",
+                quickLyncis: "iOS {0} → Lyncis, jailbreak ngay trên máy, không cần máy tính.",
+                quickCarbon: "iOS {0} → Carbon, jailbreak ngay trên máy, không cần máy tính.",
+                quickCarbonUntether: "Xong nhớ cài thêm package untether để giữ jailbreak sau khi tắt máy.",
+                quickNoDevice: "Mở trang này bằng Safari trên chính iPhone/iPad 32-bit.",
+                quickOldIOS: "iOS {0} cần Aquila và một máy tính — xem tab Jailbreak.",
+                quickUnsupported: "Bản iOS này không nằm trong dải hỗ trợ.",
+                mirrorTitle: "Bản sao & nguồn",
+                mirrorIntro: "Ba công cụ dưới đây đều đã được KZL sao lưu lên chính máy chủ này để bấm là chạy, không phải sang trang khác.",
+                mirrorLyncis: "Lyncis — staturnzz · GPL-3 · sao lưu 22/12/2026",
+                mirrorCarbon: "Carbon — @mineekdev & @staturnzdev · chưa nêu giấy phép · sao lưu 22/12/2026",
+                mirrorAquila: "Aquila — staturnzz · MIT · bản phát hành chính thức",
+                mirrorUpstream: "Trang gốc:",
+                certTitle: "Chứng chỉ gốc (iOS 9.3.6)",
+                                installCertsHint: "Chỉ cần khi trang không mở được hoặc Safari báo lỗi bảo mật.",
                 aboutTitle: "KZL kDFU",
                 aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
                 aboutSupport: "iOS 7.1 - 9.3.6, 32-bit",
@@ -244,9 +284,11 @@
                 oneTapIntro: "Mở trang bằng Safari trên chính máy, bấm một nút, đợi máy khởi động lại là có Cydia. Không cáp, không máy tính.",
                 lyncisRange: "iOS 7.1 - 7.1.2",
                 carbonRange: "iOS 8.0 - 9.3.6",
-                openLyncis: "Mở lyncisjb.com",
-                openCarbon: "Mở carbon.sep.lol",
-                oneTapHint: "Cùng một mẹo WebKit như kDFU, nhưng payload là bộ cài jailbreak chứ không phải iBSS. Safari crash hoặc trang tự tải lại mà chưa có Cydia thì bấm lại.",
+                openLyncis: "Jailbreak ngay",
+                lyncisMirror: "Bản sao trên chính trang này (GPL-3)",
+                openCarbon: "Jailbreak ngay",
+                carbonMirror: "Bản sao trên chính trang này",
+                oneTapHint: "Cùng một mẹo WebKit như kDFU, nhưng payload là bộ cài jailbreak chứ không phải iBSS. Cả hai đều chạy trên máy chủ này. Safari crash hoặc trang tự tải lại mà chưa có Cydia thì bấm lại.",
                 carbonNote: "Trên 9.3.5 / 9.3.6, Carbon cài jailbreak trước; muốn giữ jailbreak sau khi tắt máy thì cài thêm package untether theo hướng dẫn ở ios.cfw.guide.",
                 colOneTap: "1 nút",
                 aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
@@ -299,10 +341,24 @@
                 btnFail: "Failed to load script",
                 btnIncompat: "Device not compatible",
                 hint: "The device will reboot itself. Plug in a USB cable to your computer before tapping the button.",
-                installCerts: "Install root certificates",
-                certTitle: "Step one · Root certificates (iOS 9.3.6 only)",
-                certBoth: "Needed for both tabs: the page has to load before kDFU or an Aquila download can work.",
-                installCertsHint: "iOS 9.3.6 ships with an outdated root store. If the page will not load or Safari warns about a security issue, install this profile and reopen the page.",
+                installCerts: "Install",
+                quickChecking: "Identifying device...",
+                quickJailbreak: "Jailbreak now",
+                quickKdfu: "Downgrade / restore? Use kDFU",
+                quickLyncis: "iOS {0} → Lyncis, jailbroken right on the device, no computer.",
+                quickCarbon: "iOS {0} → Carbon, jailbroken right on the device, no computer.",
+                quickCarbonUntether: "Then install the untether package to keep the jailbreak across reboots.",
+                quickNoDevice: "Open this page in Safari on the 32-bit iPhone/iPad itself.",
+                quickOldIOS: "iOS {0} needs Aquila and a computer — see the Jailbreak tab.",
+                quickUnsupported: "This iOS version is outside the supported range.",
+                mirrorTitle: "Mirrors & sources",
+                mirrorIntro: "All three tools below are mirrored on this host so a tap just works, without jumping to another site.",
+                mirrorLyncis: "Lyncis — staturnzz · GPL-3 · mirrored 2026-12-22",
+                mirrorCarbon: "Carbon — @mineekdev & @staturnzdev · no stated licence · mirrored 2026-12-22",
+                mirrorAquila: "Aquila — staturnzz · MIT · official release",
+                mirrorUpstream: "Original page:",
+                certTitle: "Root certificates (iOS 9.3.6)",
+                                installCertsHint: "Only needed when the page will not load or Safari warns about a security issue.",
                 aboutTitle: "KZL kDFU",
                 aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
                 aboutSupport: "iOS 7.1 - 9.3.6, 32-bit",
@@ -328,9 +384,11 @@
                 oneTapIntro: "Open this page in Safari on the device itself, tap one button, and Cydia appears after the reboot. No cable, no computer.",
                 lyncisRange: "iOS 7.1 - 7.1.2",
                 carbonRange: "iOS 8.0 - 9.3.6",
-                openLyncis: "Open lyncisjb.com",
-                openCarbon: "Open carbon.sep.lol",
-                oneTapHint: "Same WebKit trick as kDFU, but the payload installs the jailbreak instead of an iBSS. If Safari crashes or the page reloads without Cydia, tap again.",
+                openLyncis: "Start jailbreak",
+                lyncisMirror: "Mirrored on this site (GPL-3)",
+                openCarbon: "Start jailbreak",
+                carbonMirror: "Mirrored on this site",
+                oneTapHint: "Same WebKit trick as kDFU, but the payload installs the jailbreak instead of an iBSS. Both are served from this site. If Safari crashes or the page reloads without Cydia, tap again.",
                 carbonNote: "On 9.3.5 / 9.3.6 Carbon installs the jailbreak first; to keep it after a reboot, install the untether package as described on ios.cfw.guide.",
                 colOneTap: "One tap",
                 aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
@@ -415,6 +473,7 @@
             }
             if (window.kzlStatus === "ok") setStatus("statusOk", "ok");
             else if (window.kzlStatus === "no") setStatus("statusNo", "no");
+            setupQuick();
         }
 
         function setStatus(key, kind) {
@@ -475,6 +534,50 @@
             document.head.appendChild(script);
         }
 
+        function setupQuick() {
+            var qb = document.getElementById('quickBtn');
+            var qs = document.getElementById('quickStatus');
+            var qd = document.getElementById('quickDot');
+            var qn = document.getElementById('quickNote');
+            if (!qb || !qs) return;
+            var vm = navigator.userAgent.match(/OS\s+(\d+)_(\d+)_?(\d+)?/);
+            var major = vm ? parseInt(vm[1], 10) : -1;
+            var minor = vm ? parseInt(vm[2], 10) : 0;
+            var ios = vm ? (vm[1] + '.' + vm[2] + (vm[3] ? '.' + vm[3] : '')) : '?';
+
+            function set(kind, textKey, noteKey, href) {
+                qs.innerHTML = t(textKey).replace('{0}', ios);
+                qd.className = 'status-dot' + (kind ? ' dot-' + kind : '');
+                if (noteKey) {
+                    qn.innerHTML = t(noteKey).replace('{0}', ios);
+                } else {
+                    qn.innerHTML = '';
+                }
+                if (href) {
+                    qb.setAttribute('href', href);
+                    qb.className = 'button quick-btn';
+                    qb.innerHTML = t('quickJailbreak');
+                } else {
+                    qb.setAttribute('href', '#jailbreak');
+                    qb.className = 'button quick-btn quick-btn-off';
+                    qb.innerHTML = t('btnIncompat');
+                    qb.setAttribute('onclick', "switchTab('aquila');return false;");
+                }
+            }
+
+            if (is32BitIOS()) {
+                if (major === 7) {
+                    set('ok', 'quickLyncis', null, 'jailbreak/lyncis/');
+                } else {
+                    set('ok', 'quickCarbon', (major === 9 && minor >= 5) ? 'quickCarbonUntether' : null, 'jailbreak/carbon/');
+                }
+            } else if (major >= 4 && major <= 7) {
+                set('no', 'quickOldIOS', null, null);
+            } else {
+                set('no', 'quickNoDevice', null, null);
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', function () {
             var btn = document.getElementById('runBtn');
             detectLang();
@@ -502,6 +605,8 @@
                 if (di2) di2.innerHTML = t("device").replace("{0}", window.deviceLabel).replace("{1}", window.iosLabel);
                 switchTab("kdfu");
             }
+
+            setupQuick();
 
             // link chia se: #jailbreak / #kdfu
             if (window.location.hash === "#jailbreak") switchTab("aquila");
