@@ -22,6 +22,13 @@
         <div class="author" data-i18n="author">Giao diện &amp; đóng gói: KZL</div>
     </div>
 
+    <div class="card cert-card">
+        <div class="cert-title" data-i18n="certTitle">Bước đầu tiên · Chứng chỉ gốc (chỉ iOS 9.3.6)</div>
+        <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
+        <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
+        <div class="info-text" data-i18n="certBoth">Cần cho cả hai tab: trang phải mở được thì mới vào kDFU hay tải Aquila được.</div>
+    </div>
+
     <div class="tabs" role="tablist">
         <button class="tab-btn tab-active" id="tabKdfu" type="button" role="tab" onclick="switchTab('kdfu')" data-i18n="tabKdfu">kDFU</button>
         <button class="tab-btn" id="tabAquila" type="button" role="tab" onclick="switchTab('aquila')" data-i18n="tabAquila">Jailbreak</button>
@@ -30,14 +37,12 @@
     <div class="panel" id="panelKdfu">
 
         <div class="card about-card">
-            <a href="KZLVN_Root_CA.mobileconfig" class="cert-install" data-i18n="installCerts">Cài chứng chỉ gốc (Install certs)</a>
             <div class="about-block">
                 <div class="about-title" data-i18n="aboutTitle">KZL kDFU</div>
                 <div class="about-line" data-i18n="aboutAuthors">Carbon (@mineekdev &amp; @staturnzdev) · Lyncis (@staturnzdev)</div>
                 <div class="about-line" data-i18n="aboutSupport">iOS 7.1 - 9.3.6, 32-bit</div>
                 <div class="about-build" data-i18n="aboutBuild">build 2026-12-02 · dfu.kz.ci</div>
             </div>
-            <div class="info-text" data-i18n="installCertsHint">iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.</div>
         </div>
 
         <div class="card action-card">
@@ -83,9 +88,32 @@
 
     <div class="panel panel-hidden" id="panelAquila">
 
+        <div class="card changelog-card">
+            <h2 data-i18n="oneTapTitle">Jailbreak 1 nút — không cần máy tính</h2>
+            <div class="info-text" data-i18n="oneTapIntro">Mở trang bằng Safari trên chính máy, bấm một nút, đợi máy khởi động lại là có Cydia. Không cáp, không máy tính.</div>
+            <div class="onepath">
+                <div class="onepath-row">
+                    <div>
+                        <div class="onepath-name">Lyncis</div>
+                        <div class="onepath-range" data-i18n="lyncisRange">iOS 7.1 - 7.1.2</div>
+                    </div>
+                    <a class="onepath-btn" href="https://lyncisjb.com/" data-i18n="openLyncis">Mở lyncisjb.com</a>
+                </div>
+                <div class="onepath-row">
+                    <div>
+                        <div class="onepath-name">Carbon</div>
+                        <div class="onepath-range" data-i18n="carbonRange">iOS 8.0 - 9.3.6</div>
+                    </div>
+                    <a class="onepath-btn" href="https://carbon.sep.lol/" data-i18n="openCarbon">Mở carbon.sep.lol</a>
+                </div>
+            </div>
+            <div class="info-text" data-i18n="oneTapHint">Cùng một mẹo WebKit như kDFU, nhưng payload là bộ cài jailbreak chứ không phải iBSS. Safari crash hoặc trang tự tải lại mà chưa có Cydia thì bấm lại.</div>
+            <div class="notice" data-i18n="carbonNote">Trên 9.3.5 / 9.3.6, Carbon cài jailbreak trước; muốn giữ jailbreak sau khi tắt máy thì cài thêm package untether theo hướng dẫn ở ios.cfw.guide.</div>
+        </div>
+
         <div class="card about-card">
             <div class="about-block">
-                <div class="about-title" data-i18n="aqTitle">Aquila</div>
+                <div class="about-title" data-i18n="aqTitle">Aquila — iOS 4.3 - 7.0 cần máy tính</div>
                 <div class="about-line" data-i18n="aqAuthors">staturnzz (github.com/staturnzz/aquila) · MIT License</div>
                 <div class="about-line" data-i18n="aqSupport">Jailbreak untethered — iOS 4.3 - 7.1.2, tất cả thiết bị 32-bit</div>
                 <div class="about-build" data-i18n="aqBuild">Aquila 2.1.1 · chạy trên macOS / Windows</div>
@@ -100,21 +128,22 @@
                     <tr>
                         <th data-i18n="colDevice">Thiết bị</th>
                         <th>kDFU<br><span class="col-sub">7.1 - 9.3.6</span></th>
+                        <th><span data-i18n="colOneTap">1 nút</span><br><span class="col-sub">7.1 - 9.3.6</span></th>
                         <th>Aquila<br><span class="col-sub">4.3 - 7.1.2</span></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td data-i18n="dev3gs">iPhone 3GS</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devI4">iPhone 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devI4s">iPhone 4s</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devI5">iPhone 5 / 5c</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devIP1">iPad 1</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devIP2">iPad 2</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devIP3">iPad 3</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devIP4">iPad 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devIPM">iPad mini 1</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devT4">iPod touch 4</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
-                    <tr><td data-i18n="devT5">iPod touch 5</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="dev3gs">iPhone 3GS</td><td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI4">iPhone 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI4s">iPhone 4s</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devI5">iPhone 5 / 5c</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP1">iPad 1</td><td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP2">iPad 2</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP3">iPad 3</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIP4">iPad 4</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devIPM">iPad mini 1</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devT4">iPod touch 4</td><td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">Có</td></tr>
+                    <tr><td data-i18n="devT5">iPod touch 5</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td><td class="cell-yes">Có</td></tr>
                 </tbody>
             </table>
             <ul class="credits">
@@ -187,6 +216,8 @@
                 btnIncompat: "Thiết bị không tương thích",
                 hint: "Thiết bị sẽ tự khởi động lại. Cắm cáp USB với máy tính trước khi bấm nút.",
                 installCerts: "Cài chứng chỉ gốc (Install certs)",
+                certTitle: "Bước đầu tiên · Chứng chỉ gốc (chỉ iOS 9.3.6)",
+                certBoth: "Cần cho cả hai tab: trang phải mở được thì mới vào kDFU hay tải Aquila được.",
                 installCertsHint: "iOS 9.3.6 có kho chứng chỉ gốc cũ. Nếu trang không mở được hoặc Safari báo lỗi bảo mật, cài profile này rồi mở lại trang.",
                 aboutTitle: "KZL kDFU",
                 aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
@@ -208,7 +239,16 @@
                 h3: "Nếu cần thoát kDFU: giữ nguồn + Home trong khoảng 10 giây cho tới khi máy khởi động lại bình thường.",
                 refLink: "Trang tham khảo: đổi version để hạ iOS 8.4.1",
                 device: "Thiết bị: {0} — iOS {1}",
-                aqTitle: "Aquila",
+                aqTitle: "Aquila — iOS 4.3 - 7.0 cần máy tính",
+                oneTapTitle: "Jailbreak 1 nút — không cần máy tính",
+                oneTapIntro: "Mở trang bằng Safari trên chính máy, bấm một nút, đợi máy khởi động lại là có Cydia. Không cáp, không máy tính.",
+                lyncisRange: "iOS 7.1 - 7.1.2",
+                carbonRange: "iOS 8.0 - 9.3.6",
+                openLyncis: "Mở lyncisjb.com",
+                openCarbon: "Mở carbon.sep.lol",
+                oneTapHint: "Cùng một mẹo WebKit như kDFU, nhưng payload là bộ cài jailbreak chứ không phải iBSS. Safari crash hoặc trang tự tải lại mà chưa có Cydia thì bấm lại.",
+                carbonNote: "Trên 9.3.5 / 9.3.6, Carbon cài jailbreak trước; muốn giữ jailbreak sau khi tắt máy thì cài thêm package untether theo hướng dẫn ở ios.cfw.guide.",
+                colOneTap: "1 nút",
                 aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
                 aqSupport: "Jailbreak untethered — iOS 4.3 - 7.1.2, tất cả thiết bị 32-bit",
                 aqBuild: "Aquila 2.1.1 · chạy trên macOS / Windows",
@@ -260,6 +300,8 @@
                 btnIncompat: "Device not compatible",
                 hint: "The device will reboot itself. Plug in a USB cable to your computer before tapping the button.",
                 installCerts: "Install root certificates",
+                certTitle: "Step one · Root certificates (iOS 9.3.6 only)",
+                certBoth: "Needed for both tabs: the page has to load before kDFU or an Aquila download can work.",
                 installCertsHint: "iOS 9.3.6 ships with an outdated root store. If the page will not load or Safari warns about a security issue, install this profile and reopen the page.",
                 aboutTitle: "KZL kDFU",
                 aboutAuthors: "Carbon (@mineekdev & @staturnzdev) · Lyncis (@staturnzdev)",
@@ -281,7 +323,16 @@
                 h3: "To leave kDFU: hold Power + Home for about 10 seconds until the device boots normally again.",
                 refLink: "Reference: change the version to downgrade to iOS 8.4.1",
                 device: "Device: {0} — iOS {1}",
-                aqTitle: "Aquila",
+                aqTitle: "Aquila — iOS 4.3 - 7.0 needs a computer",
+                oneTapTitle: "One-tap jailbreak — no computer",
+                oneTapIntro: "Open this page in Safari on the device itself, tap one button, and Cydia appears after the reboot. No cable, no computer.",
+                lyncisRange: "iOS 7.1 - 7.1.2",
+                carbonRange: "iOS 8.0 - 9.3.6",
+                openLyncis: "Open lyncisjb.com",
+                openCarbon: "Open carbon.sep.lol",
+                oneTapHint: "Same WebKit trick as kDFU, but the payload installs the jailbreak instead of an iBSS. If Safari crashes or the page reloads without Cydia, tap again.",
+                carbonNote: "On 9.3.5 / 9.3.6 Carbon installs the jailbreak first; to keep it after a reboot, install the untether package as described on ios.cfw.guide.",
+                colOneTap: "One tap",
                 aqAuthors: "staturnzz (github.com/staturnzz/aquila) · MIT License",
                 aqSupport: "Untethered jailbreak — iOS 4.3 - 7.1.2, all 32-bit devices",
                 aqBuild: "Aquila 2.1.1 · runs on macOS / Windows",
