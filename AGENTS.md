@@ -18,3 +18,13 @@ git log --format='%B' <range> | grep -iE 'capy|bot\]|generated-by|assisted-by'
 
 Repo có sẵn hook `.git/hooks/commit-msg` (tự xoá trailer bot khi tạo commit) và
 `.git/hooks/pre-push` (chặn push nếu lịch sử còn dấu bot). Không tắt bằng `--no-verify`.
+
+# Phạm vi làm việc (sandbox)
+
+- Chỉ đọc/ghi trong thư mục việc của task (repo checkout) và những đường dẫn spec nêu rõ.
+- Không quét thư mục cá nhân, ảnh, tài liệu, key, token nằm ngoài phạm vi.
+- Gặp dữ liệu nhạy cảm: **dừng**, không mở, không chép, không in nội dung — chỉ báo tên đường dẫn.
+- Không `find`/`rg` trên `$HOME` để "tìm cho biết"; mọi tìm kiếm phải có lý do nằm trong task và
+  giới hạn trong đường dẫn được giao.
+- Không đọc credential (`~/.ssh`, `~/.aws`, `gh auth token`, keychain, `.env`). Khi cần gọi API
+  GitHub thì dùng `gh api` để nó tự dùng phiên đăng nhập, không tự lấy token ra.
